@@ -165,13 +165,35 @@ html[data-card=minimal] .list-event{background:var(--panel);color:var(--text)}
 <main class="calendar" id="calendar" tabindex="0" aria-label="주간 시간표"><div class="week"><div class="grid day-head" id="grid-header"></div><div class="grid" id="grid-body"></div></div><div class="mobile-list" id="mobile-list"></div></main>
 <footer class="foot"><div class="legend" id="legend"></div><div>09:00 – 21:00 · 빈 칸 클릭으로 추가 · 드래그로 이동</div></footer>
 </div>
+<dialog id="archive" aria-labelledby="archive-title">
+<div class="dialog-head"><h2 id="archive-title">일정 백업 및 복원</h2><button class="btn iconbtn" data-close aria-label="닫기">✕</button></div>
+<div class="dialog-body">
+<section class="vault"><strong>전체 백업</strong>
+<p id="summary-count"></p>
+<p class="hint">모든 시간표와 일정, 장소·픽업·메모, 공용 디자인을 JSON 파일로 저장합니다. 비밀번호는 포함되지 않습니다. 파일은 암호화되지 않으니 안전하게 보관하세요.</p>
+<button class="btn primary" id="export">전체 백업 다운로드</button></section>
+<section class="vault"><strong>백업 파일 복원</strong>
+<p class="hint">기존 시간표를 유지하고 파일 속 시간표마다 새 탭을 만듭니다. 같은 파일을 다시 복원하면 사본이 추가됩니다.</p>
+<label class="btn" for="source-file" style="cursor:pointer">JSON 파일 선택</label>
+<input type="file" id="source-file" accept=".json,application/json" hidden>
+<div id="preview-copy" hidden><p id="copy-info"></p><ul id="copy-pages"></ul>
+<label class="checkline"><input type="checkbox" id="copy-colors"> 백업 당시의 공용 색상을 복원 사본에 고정</label>
+<button class="btn primary" id="import-copy">새 시간표로 복원</button></div></section>
+<div id="archive-status" role="status"></div>
+</div></dialog>
+<style>
+#archive .vault{padding:16px;border:1px solid var(--line);border-radius:15px;margin-bottom:12px;font-size:14px;line-height:1.6}
+#archive p{margin:7px 0 12px}#archive-status{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#copy-pages{max-height:140px;overflow:auto;padding-left:20px;overflow-wrap:anywhere}
+#archive .checkline{margin:12px 0}#backup-btn{width:100%;margin-bottom:15px}
+</style>
 <dialog id="guard" style="max-width:min(420px,94vw)"><form id="auth-form">
 <div class="dialog-head"><h2 id="auth-title">관리자 모드</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div>
 <div class="dialog-body">
 <p class="hint" id="auth-note"></p>
 <label class="field"><span id="auth-label">비밀번호</span><input type="password" required id="secret" autocomplete="current-password"></label>
 <div id="auth-more">
-<label class="field">새 비밀번호<input type="password" autocomplete="new-password" id="replacement" placeholder="8자 이상 · 변경하지 않으면 빈칸"></label>
+<label class="field">새 비밀번호<input type="password" autocomplete="new-password" id="replacement" placeholder="숫자 4~7자리 또는 8자 이상"></label>
 <label class="field">새 비밀번호 확인<input type="password" autocomplete="new-password" id="repeat"></label>
 <label class="checkline"><input type="checkbox" id="locking"> 관리자 잠금 사용</label>
 <label class="field">활동이 없을 때 자동 잠금<select id="idle"><option value="5">5분</option><option value="10">10분</option><option value="30">30분</option><option value="0">사용 안 함</option></select></label></div>
@@ -180,7 +202,7 @@ html[data-card=minimal] .list-event{background:var(--panel);color:var(--text)}
 </form></dialog>
 <div id="undo" role="status" class="toast" hidden><span></span> <button class="btn" id="restore">실행 취소</button></div>
 <dialog id="event-dialog"><form id="event-form"><div class="dialog-head"><h2 id="event-heading">새 일정</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div><div class="dialog-body"><div class="field"><label for="ev-title">일정 제목</label><input id="ev-title" required maxlength="120" placeholder="예: 피아노 학원"></div><div class="two"><div class="field"><label for="ev-person">대상자</label><select id="ev-person"></select></div><div class="field"><label for="ev-day">요일</label><select id="ev-day"></select></div></div><div class="two"><div class="field"><label for="start-h">시작 시간</label><div class="time-pair"><select id="start-h" aria-label="시작 시"></select><span>:</span><select id="start-m" aria-label="시작 분"></select></div></div><div class="field"><label for="end-h">종료 시간</label><div class="time-pair"><select id="end-h" aria-label="종료 시"></select><span>:</span><select id="end-m" aria-label="종료 분"></select></div></div></div><p class="hint" id="duration"></p><div class="field"><label for="ev-location">장소</label><input id="ev-location" maxlength="200" placeholder="학원 이름, 주소 등"></div><div class="field"><label for="ev-pickup">픽업 시간 / 준비물</label><input id="ev-pickup" maxlength="200" placeholder="예: 18:00 픽업, 물병"></div><div class="field"><label for="ev-memo">메모</label><textarea id="ev-memo" maxlength="2000" placeholder="전달 사항"></textarea></div><details class="detail"><summary>개별 일정 디자인</summary><div class="fields"><label class="checkline"><input type="checkbox" id="ev-custom"> 대상자 기본 색상 대신 개별 색상 사용</label><div class="group"><input type="color" id="ev-color" aria-label="개별 색상"><div class="color-swatches" id="ev-swatches"></div></div><div class="three"><div class="field"><label for="ev-font">글꼴</label><select id="ev-font"><option value="default">고딕</option><option value="serif">명조</option></select></div><div class="field"><label for="ev-size">크기</label><select id="ev-size"></select></div><div class="field"><label for="ev-weight">굵기</label><select id="ev-weight"><option value="normal">기본</option><option value="bold">굵게</option></select></div></div></div></details></div><div class="dialog-foot"><button type="button" id="delete-event" class="btn danger" style="margin-right:auto" data-write>삭제</button><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary" id="save-event" data-write>저장</button></div></form></dialog>
-<dialog id="settings-dialog"><form id="settings-form"><div class="dialog-head"><h2>설정</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div><div class="dialog-body"><button type="button" class="btn" id="security">보안 및 관리자 설정</button><div class="shared"><div class="field"><div class="label">테마</div><div class="theme-grid" id="theme-grid"></div></div><div class="field"><div class="label">일정 카드 스타일</div><p class="hint">테마와 별개로 선택할 수 있습니다. 테마 기본값은 Outline Planner에서 Outline, 나머지에서 Filled입니다.</p><div class="card-style-grid" id="card-style-grid"></div></div><div class="field"><div class="label">대상자별 색상</div><p class="hint">기본 색상을 변경하면 모든 시간표의 해당 대상자 일정에 적용됩니다. 개별 색상을 지정한 일정은 유지됩니다.</p><div id="person-colors"></div><button type="button" class="btn" id="reset-colors">색상 기본값으로 복원</button></div></div><div class="field"><div class="label">화면 설정 (현재 기기)</div><label class="checkline"><input type="checkbox" id="fit-setting"> 화면 높이에 맞춰 시간표 표시</label><label class="checkline"><input type="checkbox" id="show-summary-setting"> 오늘의 일정 요약 표시</label><label class="checkline"><input type="checkbox" id="show-today-setting"> 오늘 요일 강조 및 현재 시간 표시</label><p class="hint">오늘 요일의 배경색, 오늘 표시와 현재 시간선을 함께 켜거나 끕니다.</p></div><p class="hint" id="settings-hint">테마, 카드 스타일, 색상은 연결된 기기에서 공유됩니다.</p></div><div class="dialog-foot"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary" id="save-settings">저장</button></div></form></dialog>
+<dialog id="settings-dialog"><form id="settings-form"><div class="dialog-head"><h2>설정</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div><div class="dialog-body"><button type="button" class="btn" id="security">보안 및 관리자 설정</button><div class="shared"><button type="button" class="btn" id="backup-btn" data-write>일정 백업 및 복원</button><div class="field"><div class="label">테마</div><div class="theme-grid" id="theme-grid"></div></div><div class="field"><div class="label">일정 카드 스타일</div><p class="hint">테마와 별개로 선택할 수 있습니다. 테마 기본값은 Outline Planner에서 Outline, 나머지에서 Filled입니다.</p><div class="card-style-grid" id="card-style-grid"></div></div><div class="field"><div class="label">대상자별 색상</div><p class="hint">기본 색상을 변경하면 모든 시간표의 해당 대상자 일정에 적용됩니다. 개별 색상을 지정한 일정은 유지됩니다.</p><div id="person-colors"></div><button type="button" class="btn" id="reset-colors">색상 기본값으로 복원</button></div></div><div class="field"><div class="label">화면 설정 (현재 기기)</div><label class="checkline"><input type="checkbox" id="fit-setting"> 화면 높이에 맞춰 시간표 표시</label><label class="checkline"><input type="checkbox" id="show-summary-setting"> 오늘의 일정 요약 표시</label><label class="checkline"><input type="checkbox" id="show-today-setting"> 오늘 요일 강조 및 현재 시간 표시</label><p class="hint">오늘 요일의 배경색, 오늘 표시와 현재 시간선을 함께 켜거나 끕니다.</p></div><p class="hint" id="settings-hint">테마, 카드 스타일, 색상은 연결된 기기에서 공유됩니다.</p></div><div class="dialog-foot"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary" id="save-settings">저장</button></div></form></dialog>
 <dialog id="page-dialog"><form id="page-form"><div class="dialog-head"><h2 id="page-heading">새 시간표</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div><div class="dialog-body"><div class="field" id="page-name-field"><label for="page-name">시간표 이름</label><input id="page-name" maxlength="60" placeholder="예: 겨울방학 시간표"></div><div id="page-tools" class="group" hidden><button type="button" class="btn" id="import-mode">기존 일정 불러오기</button> <button type="button" class="btn danger" id="remove-page">시간표 삭제</button></div><div id="copy-section" class="field"><label for="copy-source">기존 시간표에서 일정 불러오기</label><select id="copy-source"></select><div id="copy-controls" hidden><label class="checkline"><input type="checkbox" id="copy-all" checked> 전체 선택</label><div id="copy-list" class="copy-list"></div></div><p class="hint">선택한 일정은 복사본으로 추가되며 원본 시간표는 변경되지 않습니다.</p></div></div><div class="dialog-foot"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary" id="save-page" data-write>만들기</button></div></form></dialog>
 <dialog id="print-dialog"><form id="print-form"><div class="dialog-head"><h2>시간표 인쇄</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div><div class="dialog-body"><p class="print-tip" id="print-scope" style="margin-bottom:12px"></p>
 <label class="print-option"><input type="radio" name="print-layout" value="single"><span class="print-pict" aria-hidden="true"><i></i></span><span><strong>A4 가로 · 1장</strong><small>월~토요일 전체를 한 장에 출력</small></span></label>
@@ -270,7 +292,7 @@ async function showSecurity(settings=false){
  $('auth-form').reset();$('auth-error').textContent='';
  $('auth-title').textContent=first?'관리자 비밀번호 설정':more?'보안 및 관리자 설정':'관리자 모드';
  $('auth-label').textContent=first?'최초 설정 코드':'현재 비밀번호';
- $('auth-note').textContent=demo?'미리보기 전용 · 최초 코드는 demo 입니다. 실제 비밀번호를 쓰지 마세요. 새로고침하면 잠금 설정이 초기화됩니다.':first?'Supabase에서 admin.sql 실행 후 나온 setup_code를 입력하세요.':more?'모든 기기에 적용됩니다. 잠금을 끄면 누구나 일정을 수정할 수 있습니다.':'일정을 편집하려면 관리자 비밀번호를 입력하세요.';
+ $('auth-note').textContent=demo?'미리보기 전용 · 최초 코드는 demo 입니다. 실제 비밀번호를 쓰지 마세요. 새로고침하면 잠금 설정이 초기화됩니다.':first?'Supabase에서 admin.sql 실행 후 나온 setup_code를 입력하세요.':more?'변경하지 않을 때는 새 비밀번호 두 칸을 비워 두세요. 짧은 숫자 암호는 추측하기 쉽습니다. 모든 기기에 적용됩니다. 잠금을 끄면 누구나 일정을 수정할 수 있습니다.':'일정을 편집하려면 관리자 비밀번호를 입력하세요.';
  $('auth-more').hidden=!more;$('replacement').required=first;
  $('locking').checked=secure.enabled;$('idle').value=secure.idle;
  $('auth-submit').textContent=more?'저장':'잠금 해제';
@@ -281,7 +303,7 @@ $('lock').onclick=()=>token?lockNow():showSecurity();
 $('security').onclick=()=>{$('settings-dialog').close();showSecurity(true)};
 $('auth-form').onsubmit=async e=>{
  e.preventDefault();const save=!$('auth-more').hidden,p=save?$('replacement').value:'',on=$('locking').checked;
- if(save&&(secure.setup||p)&&(p.trim().length<8||new TextEncoder().encode(p).length>72))return $('auth-error').textContent='8자 이상, 72바이트 이하로 입력하세요.';
+ if(save&&(secure.setup||p)&&((p.trim().length<8&&!/^[0-9]{4,7}$/.test(p))||new TextEncoder().encode(p).length>72))return $('auth-error').textContent='숫자 4~7자리 또는 8자 이상, 72바이트 이하로 입력하세요.';
  if(save&&p!==$('repeat').value)return $('auth-error').textContent='새 비밀번호가 일치하지 않습니다.';
  if(save&&!on&&!confirm('잠금을 끄면 누구나 일정을 변경할 수 있습니다. 계속할까요?'))return;
  $('auth-submit').disabled=true;
@@ -314,6 +336,106 @@ $('remove-page').onclick=()=>{
  active=DEFAULT_PAGE;writeLocal(demo?'ow2-demo-active':'ow2-active',active)
  },$('page-dialog'),'시간표를 삭제했습니다.')
 };
+
+// Our Week 3.1 • v1 archive includes no credentials or session headers.
+let archiveData=null, pendingArchive=false, archiveVersion=0;
+function archiveMessage(text,error=false){
+ const el=$('archive-status');el.textContent=text;el.style.color=error?'#c55538':'var(--text)';
+ el.scrollIntoView({block:'nearest'});
+}
+function archiveAccess(){
+ if(expired()||!writable()||!ready||legacy||busy||!$('archive').open)throw Error('연결과 관리자 잠금 상태를 확인하세요.');
+}
+function clearFile(){
+ archiveVersion++;archiveData=null;$('source-file').value='';$('preview-copy').hidden=true;$('copy-colors').checked=false;
+}
+$('archive').onclose=clearFile;
+$('backup-btn').onclick=()=>{
+ if(!writable()||busy)return;
+ $('settings-dialog').close();clearFile();
+ $('summary-count').textContent=(demo?'미리보기 · ':'')+'시간표 '+pages.length+'개 · 일정 '+events.length+'개 · 전체 대상';
+ $('archive-status').textContent='';$('archive').showModal()
+};
+async function fingerprint(data){
+ if(!globalThis.crypto?.subtle)throw Error('HTTPS로 시간표를 열어주세요.');
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(data)));
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
+}
+function checkArchive(d){
+ const bad=()=>{throw Error('백업 형식이나 일정 연결 정보를 확인하세요. 원본 파일을 선택해 주세요.')};
+ if(d?.format!=='ourweek/1'||!Array.isArray(d.pages)||!d.pages.length||!Array.isArray(d.events)||d.count!==d.events.length||!Number.isFinite(Date.parse(d.saved)))bad();
+ const ids=new Set();
+ for(const p of d.pages){
+  if(!p||typeof p.name!=='string'||!p.name.trim()||typeof p.id!=='string'||!p.id||ids.has(p.id))bad();
+  ids.add(p.id)
+ }
+ const validTime=t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?$/.test(t);
+ for(const e of d.events){
+  if(!e||!ids.has(e.page_id)||typeof e.title!=='string'||typeof e.person_name!=='string'||typeof e.day_of_week!=='string'||!validTime(e.start_time)||!validTime(e.end_time)||mins(e.start_time)>=mins(e.end_time))bad();
+  for(const k of ['location','pickup','memo','color','font_family','font_weight'])if(e[k]!=null&&typeof e[k]!=='string')bad();
+  if(e.font_size!=null&&!Number.isFinite(Number(e.font_size)))bad()
+ }
+ return d;
+}
+async function archiveJob(job){
+ if(pendingArchive)return;
+ pendingArchive=true;const v=archiveVersion;
+ for(const k of ['export','source-file','import-copy'])$(k).disabled=true;
+ try{archiveAccess();await job(v)}
+ catch(e){if(v===archiveVersion)archiveMessage(e.message||'처리 실패',true)}
+ finally{pendingArchive=false;for(const k of ['export','source-file','import-copy'])$(k).disabled=false}
+}
+async function archiveRPC(fn,args={}){
+ const {data,error}=await db.rpc(fn,args);
+ if(error)throw Error('서버 처리 실패 ('+(error.code||'연결 오류')+'). upgrade-3.1.sql 적용과 관리자 잠금을 확인하세요. 재시도 전 새로고침해 사본 생성 여부를 확인하세요.');
+ return data
+}
+$('export').onclick=()=>archiveJob(async v=>{
+ archiveMessage('전체 일정을 확인하고 있습니다…');
+ const raw=demo?{pages,events,prefs}:await archiveRPC('ow_snapshot');
+ if(!raw?.pages?.length||!raw.events?.length||raw.events.length<events.length||raw.pages.length<pages.length)throw Error('조회 결과가 비어 있거나 화면보다 적어 백업을 중단했습니다. 새로고침 후 조회 권한을 확인하세요.');
+ const data=checkArchive({format:'ourweek/1',saved:new Date().toISOString(),count:raw.events.length,pages:raw.pages.map(({id,name})=>({id,name})),events:raw.events.map(e=>copyEvent(e,e.page_id)),prefs:decodePrefs(raw.prefs||{})});
+ const sum=await fingerprint(data);if(v!==archiveVersion)return;archiveAccess();
+ const url=URL.createObjectURL(new Blob([JSON.stringify({data,sha256:sum},null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='OurWeek-'+data.saved.slice(0,19).replace(/:/g,'-')+'Z-'+data.count+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ archiveMessage('시간표 '+data.pages.length+'개 · 일정 '+data.count+'개 다운로드 요청 완료. 다운로드 폴더에서 확인하세요.')
+});
+$('source-file').onchange=()=>{
+ const file=$('source-file').files[0];clearFile();if(!file)return;
+ archiveJob(async v=>{
+  if(file.size>25*1024*1024)throw Error('25MB 이하의 백업 파일을 선택하세요.');
+  let pack;try{pack=JSON.parse(await file.text())}catch{throw Error('JSON 파일을 읽을 수 없습니다.')}
+  if(!pack?.data||await fingerprint(pack.data)!==pack.sha256)throw Error('백업 검증 실패 · 파일이 손상되었거나 변경되었습니다.');
+  if(v!==archiveVersion)return;archiveAccess();
+  const d=checkArchive(pack.data);archiveData=d;
+  $('copy-info').textContent=new Date(d.saved).toLocaleString('ko-KR')+' · 일정 '+d.count+'개';
+  $('copy-pages').replaceChildren(...d.pages.map(p=>{const li=document.createElement('li');li.textContent=p.name+' · '+d.events.filter(e=>e.page_id===p.id).length+'개';return li}));
+  $('preview-copy').hidden=false;archiveMessage('파일 확인 완료 · 현재 공용 설정과 비밀번호는 유지됩니다.')
+ })
+};
+$('import-copy').onclick=()=>archiveJob(async v=>{
+ const d=archiveData;if(!d||!confirm('시간표 '+d.pages.length+'개와 일정 '+d.count+'개를 새 탭으로 추가할까요?'))return;
+ archiveAccess();const colors=decodePrefs(d.prefs||{}).colors;
+ const rows=d.events.map(e=>{
+  const row=copyEvent(e,e.page_id);
+  if($('copy-colors').checked&&!row.use_custom_color&&Object.hasOwn(colors,row.person_name)){row.use_custom_color=true;row.color=colors[row.person_name]}
+  return row
+ });
+ let first;
+ busy=true;setWritable();
+ try{
+  if(demo){
+   const map=new Map(d.pages.map(p=>[p.id,uid()]));first=map.get(d.pages[0].id);
+   pages=pages.concat(d.pages.map(p=>({id:map.get(p.id),name:p.name+' (복원)'})));
+   events=events.concat(rows.map(e=>({...e,id:uid(),page_id:map.get(e.page_id)})));demoSave()
+  }else{
+   const r=await archiveRPC('ow_restore_v31',{doc:{format:d.format,pages:d.pages,events:rows,count:d.count}});first=r.first
+  }
+  clearUndo();active=first;filter='all';writeLocal(demo?'ow2-demo-active':'ow2-active',active);
+  if(v===archiveVersion)$('archive').close();
+  await load();toast(pages.some(p=>p.id===first)?'일정 '+d.count+'개를 새 시간표로 복원했습니다.':'복원 요청 완료 · 새로고침해서 확인하세요.')
+ }finally{busy=false;setWritable()}
+});
 
 function rgb(h){h=hex(h);return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}function mix(a,b,w){const x=rgb(a),y=rgb(b);return '#'+x.map((n,i)=>Math.round(n*(1-w)+y[i]*w).toString(16).padStart(2,'0')).join('')}
 function luminance(h){return rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
