@@ -1,542 +1,2948 @@
 <!doctype html>
-<html lang="ko" data-theme="modern">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Week · 가족 주간 시간표</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{color-scheme:light;--bg:#f3f5f9;--panel:#fff;--sub:#f7f9fc;--text:#233248;--muted:#65748a;--line:#e2e7ef;--grid:#e9edf3;--accent:#344b68;--accentText:#fff;--today:#eef4fc;--shadow:0 5px 22px #243b5510;--hour:60px;--radius:15px;font-family:Pretendard,Inter,'Noto Sans KR',system-ui,sans-serif}
-html[data-theme=apple]{--bg:#f7f7f8;--panel:#fff;--sub:#f5f5f7;--text:#22252a;--muted:#696d75;--line:#e2e3e7;--grid:#ededf0;--accent:#2869c4;--today:#edf5ff;--shadow:0 4px 20px #22222209}
-html[data-theme=warm]{--bg:#f3eee6;--panel:#fffcf7;--sub:#f6f1e9;--text:#514638;--muted:#817060;--line:#e5dbce;--grid:#eee6da;--accent:#826a50;--today:#f7ecd9;--shadow:0 5px 22px #6c4e2410}
-html[data-theme=outline]{--bg:#f7f8fa;--panel:#fff;--sub:#f4f5f7;--text:#242a34;--muted:#69717e;--line:#d9dee5;--grid:#d9dee4;--accent:#344b68;--today:#eef3fc;--shadow:0 3px 16px #2734490a}
-html[data-theme=dark]{color-scheme:dark;--bg:#151c29;--panel:#202a39;--sub:#273243;--text:#e5edf8;--muted:#acb9ca;--line:#3a4658;--grid:#344052;--accent:#a9c2ef;--accentText:#18263b;--today:#26364c;--shadow:0 5px 22px #0003}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:14px;min-height:100dvh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button{border:0;background:none}input,select,textarea{min-width:0;width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 11px}input[type=checkbox]{width:auto;accent-color:var(--accent)}input[type=color]{width:42px;height:36px;padding:3px;cursor:pointer}textarea{resize:vertical;min-height:70px}h1,h2,h3,p{margin:0}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.app{max-width:1900px;margin:auto;padding:20px 24px 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:var(--accent);color:var(--accentText);display:grid;place-items:center}.logo svg{width:25px;height:25px}.brand h1{font-size:25px;letter-spacing:-.9px;line-height:1.12}.brand p{font-size:12px;color:var(--muted);margin-top:5px}.actions,.toolbar,.group,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:9px 13px;font-weight:600;white-space:nowrap;min-height:38px}.btn:hover{background:var(--sub)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentText)}.btn.danger{color:#c94e54}.iconbtn{padding:9px;min-width:39px}.sync{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.sync:before{content:'';width:7px;height:7px;background:#d39b42;border-radius:50%}.sync.ok:before{background:#42a881}.sync.bad:before{background:#db6161}.pages{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.page-tab{padding:10px 14px 12px;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;flex:none}.page-tab[aria-selected=true]{border-color:var(--accent);color:var(--text)}.add-page{color:var(--muted);font-size:13px;flex:none;padding:9px}.toolbar{justify-content:space-between;margin-bottom:12px}.segments{display:flex;gap:3px;padding:4px;background:var(--line);border-radius:12px;max-width:100%;overflow:auto}.seg{padding:7px 13px;white-space:nowrap;font-size:13px;color:var(--muted);border-radius:8px;display:flex;align-items:center;gap:7px}.seg[aria-pressed=true]{background:var(--panel);color:var(--text);font-weight:700;box-shadow:0 1px 5px #0001}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}.summary{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 15px;margin-bottom:13px;box-shadow:var(--shadow)}.summary-title{display:flex;align-items:center;gap:9px;flex:none}.summary-title small,.summary-info small{color:var(--muted);font-size:11px;display:block}.summary-title strong{font-size:15px}.summary-info{flex:1;min-width:0;border-left:1px solid var(--line);padding-left:14px}.summary-info strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.summary-info small{margin-top:3px}.calendar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:auto;max-height:calc(100dvh - 235px);min-height:260px;scrollbar-width:thin;position:relative}.week{min-width:800px;--timecol:59px}.grid{display:grid;grid-template-columns:var(--timecol) repeat(6,minmax(0,1fr))}.day-head{position:sticky;top:0;z-index:12;background:var(--panel);border-bottom:1px solid var(--line);height:48px}.day-head>div{border-right:1px solid var(--grid);display:flex;justify-content:center;align-items:center;gap:7px;font-weight:650;font-size:14px}.day-head .today{background:var(--today);color:var(--accent)}.today-label{font-size:10px;background:var(--accent);color:var(--accentText);border-radius:5px;padding:2px 5px}.day-head .axis-title{font-size:10px;color:var(--muted);font-weight:500}.day-col,.axis{position:relative;height:calc(12 * var(--hour));border-right:1px solid var(--grid)}.day-col{background:repeating-linear-gradient(to bottom,var(--grid) 0px,var(--grid) 1px,transparent 1px,transparent var(--hour));cursor:crosshair}.day-col.today{background-color:var(--today)}.half{position:absolute;left:0;right:0;border-top:1px dashed var(--grid);pointer-events:none}.axis{background:var(--panel);z-index:2}.tick{position:absolute;right:9px;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums;transform:translateY(-50%);background:var(--panel);padding:0 2px}.tick:first-child{transform:translateY(1px)}.tick:last-child{transform:translateY(-100%)}/* Cards adapt to actual pixel height, rather than hiding the assignee. */
-.event{position:absolute;z-index:3;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start;gap:1px;text-align:left;padding:3px 7px 3px 8px;border:0;border-left:3px solid var(--event-accent);border-radius:7px;background:var(--event-bg);color:var(--event-fg);overflow:hidden;cursor:grab;min-width:0;box-shadow:0 1px 2px #00000008;line-height:1.12}
-.event:hover{z-index:6;filter:brightness(.98);box-shadow:0 2px 7px #0002}.event:active{cursor:grabbing}
-.event strong,.event span{display:block;max-width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.event strong{font-weight:650}.event .time{font-size:.84em;font-variant-numeric:tabular-nums}.event .person{font-size:max(10px,.78em);font-weight:600;opacity:.92}
-.event.compact{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'title person' 'time time';column-gap:4px;row-gap:1px;padding:1px 5px;align-items:center}.event.compact strong{grid-area:title;font-size:min(1em,calc((var(--card-height) - 5px)*.47))}.event.compact .time{grid-area:time;font-size:min(.84em,calc((var(--card-height) - 5px)*.43))}.event.compact .person{grid-area:person;justify-self:end;font-size:min(.78em,11px);padding:0 3px;border-radius:4px;background:color-mix(in srgb,var(--event-accent) 12%,transparent)}
-.event.short{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'title person';align-items:center;column-gap:3px;padding:0 4px;border-radius:5px}.event.short strong{grid-area:title;font-size:min(1em,12px,calc(var(--card-height) - 2px))}.event.short .person{grid-area:person;justify-self:end;font-size:min(.78em,11px,calc(var(--card-height) - 2px))}.event.short .time{display:none}
-.event.tiny{padding:0 2px;border-radius:3px;gap:0;grid-template-columns:minmax(0,1fr);line-height:1}.event.tiny strong,.event.tiny .time{display:none}.event.tiny .person{font-size:min(10px,var(--card-height));line-height:1}
-.event{container-type:inline-size}.event .person .person-full{display:inline}.event .person .person-abbr{display:none}@container (max-width:95px){.event.compact .person .person-full,.event.short .person .person-full{display:none}.event.compact .person .person-abbr,.event.short .person .person-abbr{display:inline}}
-.dragging .event{pointer-events:none}.day-col.drop-target{outline:2px inset var(--accent)}.now-line{position:absolute;left:0;right:0;height:2px;background:#e36b65;z-index:8;pointer-events:none}.now-line:before{content:'';position:absolute;left:0;top:-3px;width:8px;height:8px;border-radius:50%;background:#e36b65}.now-line span{position:absolute;right:2px;bottom:3px;font-size:10px;color:#b94343;background:var(--panel);padding:1px 3px;border-radius:3px}.foot{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin:10px 3px 0}.legend{gap:12px}.legend span{display:flex;align-items:center;gap:5px}.notice{background:var(--panel);border:1px solid var(--line);border-left:3px solid #d39b42;border-radius:10px;padding:11px 14px;margin-bottom:12px;color:var(--muted);font-size:13px}.notice[hidden], [hidden]{display:none!important}.mobile-list{display:none}.day-picker{display:flex;gap:5px;margin-bottom:12px;overflow:auto}.day-picker button{flex:1;min-width:39px;padding:9px 2px;border-radius:10px;background:var(--sub);color:var(--muted);font-weight:600}.day-picker button[aria-pressed=true]{background:var(--accent);color:var(--accentText)}.list-event{display:flex;width:100%;text-align:left;gap:13px;border-radius:11px;padding:14px;border:1px solid var(--line);border-left:4px solid var(--event-accent);background:var(--event-bg);color:var(--event-fg);margin-bottom:9px}.list-event .ltime{font-size:12px;min-width:47px;font-variant-numeric:tabular-nums}.list-event small{display:block;margin-top:4px;opacity:.9}.empty{padding:38px 12px;text-align:center;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:19px;padding:0;background:var(--panel);color:var(--text);width:min(490px,calc(100% - 24px));max-height:90dvh;box-shadow:0 18px 80px #0003;overflow:auto}dialog::backdrop{background:#111b2b66;backdrop-filter:blur(3px)}.dialog-head{position:sticky;top:0;background:var(--panel);z-index:2;padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.dialog-head h2{font-size:19px;letter-spacing:-.4px}.dialog-body{padding:18px 20px;display:grid;gap:15px}.dialog-foot{position:sticky;bottom:0;background:var(--panel);padding:13px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;z-index:2}.field{display:grid;gap:6px;min-width:0}.field>label,.label{font-size:12px;font-weight:650;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.time-pair{display:flex;align-items:center;gap:4px}.time-pair select{padding:9px 5px}.hint{font-size:12px;color:var(--muted);line-height:1.6}.detail{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.detail summary{cursor:pointer;font-weight:600;font-size:13px}.detail .fields{display:grid;gap:10px;margin-top:12px}.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.theme-option{text-align:left;padding:9px;border:1px solid var(--line);border-radius:12px;font-size:12px;font-weight:600}.theme-option[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-1px}.theme-preview{display:flex;height:47px;border-radius:7px;padding:7px;gap:4px;margin-bottom:7px}.theme-preview i{flex:1;border-radius:4px;margin-top:5px}.theme-preview i:nth-child(2){margin-top:14px}.theme-preview i:nth-child(3){margin-top:0}.color-row{display:flex;align-items:center;gap:9px;justify-content:space-between}.color-row .group{flex:1}.color-swatches{display:flex;gap:5px;flex-wrap:wrap}.swatch{width:24px;height:24px;border-radius:7px;border:1px solid #0002}.swatch[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}.checkline{display:flex;gap:8px;align-items:center;font-size:13px}.copy-list{max-height:245px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px}.copy-item{display:flex;align-items:center;gap:8px;padding:7px;border-bottom:1px solid var(--grid);font-size:12px}.copy-item:last-child{border-bottom:0}.copy-item span{flex:1}.copy-item small{color:var(--muted)}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--panel);padding:11px 17px;border-radius:12px;z-index:1000;box-shadow:var(--shadow);max-width:90vw;font-size:13px;white-space:pre-line}.toast[hidden]{display:none}.screen-mode .pages,.screen-mode .toolbar,.screen-mode .summary,.screen-mode .foot,.screen-mode .actions .hide-screen,.screen-mode .notice{display:none}.screen-mode .calendar{max-height:calc(100dvh - 90px)}.screen-mode .app{padding:12px}.screen-mode .top{margin-bottom:10px}.calendar:focus{outline:none}
-@media(min-width:1600px){.app{padding:24px 30px}.calendar{max-height:calc(100dvh - 250px)}}
-@media(max-width:700px){.app{padding:14px 12px}.brand h1{font-size:22px}.brand p{font-size:11px}.logo{width:38px;height:38px}.actions{gap:5px}.actions .btn{padding:8px;min-height:36px}.actions .btn span,.actions .sync{display:none}.top{gap:8px;margin-bottom:10px}.toolbar{gap:8px}.seg{padding:7px 9px;font-size:12px}.summary{padding:10px;gap:9px}.summary-title{gap:5px}.summary-info{padding-left:9px}.summary-title strong{font-size:13px}.summary-info strong{font-size:12px}.summary-info small{font-size:10px}.calendar{max-height:none;min-height:0}.calendar:not(.show-week) .week{display:none}.calendar:not(.show-week) .mobile-list{display:block;padding:12px}.calendar.show-week{max-height:calc(100dvh - 235px);min-height:250px}.foot{flex-direction:column}.legend{gap:8px}.screen-mode .calendar{max-height:calc(100dvh - 80px)}.screen-mode .calendar .week{display:block}.screen-mode .mobile-list{display:none!important}}
-@media print{.actions,.pages,.toolbar,.summary,.foot,.notice{display:none!important}.app{padding:0}.calendar{max-height:none;overflow:visible;box-shadow:none}.week{min-width:0!important;display:block!important}.mobile-list{display:none!important}body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+<html lang="ko" data-theme="outline" data-card="outline">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>주간 스케줄 · Weekly Schedule</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="robots" content="noindex" />
+    <script src="config.js"></script>
+    <style>
+      :root,
+      [data-palette="modern"] {
+        color-scheme: light;
+        --bg: #f3f5f9;
+        --panel: #fff;
+        --sub: #f7f9fc;
+        --text: #233248;
+        --muted: #65748a;
+        --line: #e2e7ef;
+        --grid: #e9edf3;
+        --accent: #344b68;
+        --accentText: #fff;
+        --today: #eef4fc;
+        --shadow: 0 3px 16px #243b5510;
+        --hour: 60px;
+        --radius: 15px;
+        font-family: Pretendard, Inter, "Noto Sans KR", system-ui, sans-serif;
+      }
+      html[data-theme="apple"],
+      [data-palette="apple"] {
+        --bg: #f7f7f8;
+        --panel: #fff;
+        --sub: #f5f5f7;
+        --text: #22252a;
+        --muted: #696d75;
+        --line: #e2e3e7;
+        --grid: #ededf0;
+        --accent: #2869c4;
+        --today: #edf5ff;
+        --shadow: 0 3px 16px #22222209;
+      }
+      html[data-theme="warm"],
+      [data-palette="warm"] {
+        --bg: #f3eee6;
+        --panel: #fffcf7;
+        --sub: #f6f1e9;
+        --text: #514638;
+        --muted: #817060;
+        --line: #e5dbce;
+        --grid: #eee6da;
+        --accent: #826a50;
+        --today: #f7ecd9;
+        --shadow: 0 3px 16px #6c4e2410;
+      }
+      html[data-theme="outline"],
+      [data-palette="outline"] {
+        --bg: #f7f8fa;
+        --panel: #fff;
+        --sub: #f4f5f7;
+        --text: #242a34;
+        --muted: #69717e;
+        --line: #d9dee5;
+        --grid: #d9dee4;
+        --accent: #344b68;
+        --today: #eef3fc;
+        --shadow: 0 3px 16px #2734490a;
+      }
+      html[data-theme="dark"],
+      [data-palette="dark"] {
+        color-scheme: dark;
+        --bg: #151c29;
+        --panel: #202a39;
+        --sub: #273243;
+        --text: #e5edf8;
+        --muted: #acb9ca;
+        --line: #3a4658;
+        --grid: #344052;
+        --accent: #a9c2ef;
+        --accentText: #18263b;
+        --today: #26364c;
+        --shadow: 0 3px 16px #0003;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 14px;
+        min-height: 100dvh;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button {
+        border: 0;
+        background: none;
+      }
+      input,
+      select,
+      textarea {
+        min-width: 0;
+        width: 100%;
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 10px 11px;
+      }
+      input[type="checkbox"] {
+        width: auto;
+        accent-color: var(--accent);
+      }
+      input[type="color"] {
+        width: 42px;
+        height: 36px;
+        padding: 3px;
+        cursor: pointer;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 70px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .app {
+        max-width: 1900px;
+        margin: auto;
+        padding: 20px 24px 18px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 17px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: var(--accent);
+        color: var(--accentText);
+        display: grid;
+        place-items: center;
+      }
+      .logo svg {
+        width: 25px;
+        height: 25px;
+      }
+      .brand h1 {
+        font-size: 25px;
+        letter-spacing: -0.9px;
+        line-height: 1.12;
+      }
+      .brand p {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .actions,
+      .toolbar,
+      .group,
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+        padding: 9px 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        min-height: 38px;
+      }
+      .btn:hover {
+        background: var(--sub);
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accentText);
+      }
+      .btn.danger {
+        color: #c94e54;
+      }
+      .iconbtn {
+        padding: 9px;
+        min-width: 39px;
+      }
+      .sync {
+        font-size: 11px;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sync:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        background: #d39b42;
+        border-radius: 50%;
+      }
+      .sync.ok:before {
+        background: #42a881;
+      }
+      .sync.bad:before {
+        background: #db6161;
+      }
+      .pages {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 14px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: thin;
+      }
+      .page-tab {
+        padding: 10px 14px 12px;
+        border-bottom: 2px solid transparent;
+        color: var(--muted);
+        font-weight: 600;
+        flex: none;
+      }
+      .page-tab[aria-selected="true"] {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .add-page {
+        color: var(--muted);
+        font-size: 13px;
+        flex: none;
+        padding: 9px;
+      }
+      .toolbar {
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .segments {
+        display: flex;
+        gap: 3px;
+        padding: 4px;
+        background: var(--line);
+        border-radius: 12px;
+        max-width: 100%;
+        overflow: auto;
+      }
+      .seg {
+        padding: 7px 13px;
+        white-space: nowrap;
+        font-size: 13px;
+        color: var(--muted);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .seg[aria-pressed="true"] {
+        background: var(--panel);
+        color: var(--text);
+        font-weight: 700;
+        box-shadow: 0 1px 5px #0001;
+      }
+      .dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .summary {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 12px 15px;
+        margin-bottom: 13px;
+        box-shadow: var(--shadow);
+      }
+      .summary-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex: none;
+      }
+      .summary-title small,
+      .summary-info small {
+        color: var(--muted);
+        font-size: 11px;
+        display: block;
+      }
+      .summary-title strong {
+        font-size: 15px;
+      }
+      .summary-info {
+        flex: 1;
+        min-width: 0;
+        border-left: 1px solid var(--line);
+        padding-left: 14px;
+      }
+      .summary-info strong {
+        display: block;
+        font-size: 13px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .summary-info small {
+        margin-top: 3px;
+      }
+      .calendar {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: auto;
+        max-height: calc(100dvh - 235px);
+        min-height: 260px;
+        scrollbar-width: thin;
+        position: relative;
+      }
+      .week {
+        min-width: 800px;
+        --timecol: 59px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: var(--timecol) repeat(
+            var(--cols, 6),
+            minmax(0, 1fr)
+          );
+      }
+      .day-head {
+        position: sticky;
+        top: 0;
+        z-index: 12;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        height: 48px;
+      }
+      .day-head > div {
+        border-right: 1px solid var(--grid);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 7px;
+        font-weight: 650;
+        font-size: 14px;
+      }
+      .day-head .today {
+        background: var(--today);
+        color: var(--accent);
+      }
+      .today-label {
+        font-size: 10px;
+        background: var(--accent);
+        color: var(--accentText);
+        border-radius: 5px;
+        padding: 2px 5px;
+      }
+      .day-head .axis-title {
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .day-col,
+      .axis {
+        position: relative;
+        height: calc(var(--hours, 12) * var(--hour));
+        border-right: 1px solid var(--grid);
+      }
+      .day-col {
+        background: repeating-linear-gradient(
+          to bottom,
+          var(--grid) 0px,
+          var(--grid) 1px,
+          transparent 1px,
+          transparent var(--hour)
+        );
+        cursor: crosshair;
+      }
+      .day-col.today {
+        background-color: var(--today);
+      }
+      .half {
+        position: absolute;
+        left: 0;
+        right: 0;
+        border-top: 1px dashed var(--grid);
+        pointer-events: none;
+      }
+      .axis {
+        background: var(--panel);
+        z-index: 2;
+      }
+      .tick {
+        position: absolute;
+        right: 9px;
+        color: var(--muted);
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        transform: translateY(-50%);
+        background: var(--panel);
+        padding: 0 2px;
+      }
+      .tick:first-child {
+        transform: translateY(1px);
+      }
+      .tick:last-child {
+        transform: translateY(-100%);
+      } /* Cards adapt to actual pixel height, rather than hiding the assignee. */
+      .event {
+        position: absolute;
+        z-index: 3;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        justify-items: start;
+        gap: 1px;
+        text-align: left;
+        padding: 3px 7px 3px 8px;
+        border: 0;
+        border-left: 3px solid var(--event-accent);
+        border-radius: 7px;
+        background: var(--event-bg);
+        color: var(--event-fg);
+        overflow: hidden;
+        cursor: grab;
+        min-width: 0;
+        box-shadow: 0 1px 2px #00000008;
+        line-height: 1.12;
+      }
+      .event:hover {
+        z-index: 6;
+        filter: brightness(0.98);
+        box-shadow: 0 2px 7px #0002;
+      }
+      .event:active {
+        cursor: grabbing;
+      }
+      .event strong,
+      .event span {
+        display: block;
+        max-width: 100%;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .event strong {
+        font-weight: 650;
+      }
+      .event .time {
+        font-size: 0.84em;
+        font-variant-numeric: tabular-nums;
+      }
+      .event .person {
+        font-size: max(10px, 0.78em);
+        font-weight: 600;
+        opacity: 0.92;
+      }
+      .event.compact {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "title person" "time time";
+        column-gap: 4px;
+        row-gap: 1px;
+        padding: 1px 5px;
+        align-items: center;
+      }
+      .event.compact strong {
+        grid-area: title;
+        font-size: min(1em, calc((var(--card-height) - 5px) * 0.47));
+      }
+      .event.compact .time {
+        grid-area: time;
+        font-size: min(0.84em, calc((var(--card-height) - 5px) * 0.43));
+      }
+      .event.compact .person {
+        grid-area: person;
+        justify-self: end;
+        font-size: min(0.78em, 11px);
+      }
+      .event.short {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "title person";
+        align-items: center;
+        column-gap: 3px;
+        padding: 0 4px;
+        border-radius: 5px;
+      }
+      .event.short strong {
+        grid-area: title;
+        font-size: min(1em, 12px, calc(var(--card-height) - 2px));
+      }
+      .event.short .person {
+        grid-area: person;
+        justify-self: end;
+        font-size: min(0.78em, 11px, calc(var(--card-height) - 2px));
+      }
+      .event.short .time {
+        display: none;
+      }
+      .event.tiny {
+        padding: 0 2px;
+        border-radius: 3px;
+        gap: 0;
+        grid-template-columns: minmax(0, 1fr);
+        line-height: 1;
+      }
+      .event.tiny strong,
+      .event.tiny .time {
+        display: none;
+      }
+      .event.tiny .person {
+        font-size: min(10px, var(--card-height));
+        line-height: 1;
+      }
+      .event {
+        container-type: inline-size;
+      }
+      .event .person .person-full {
+        display: inline;
+      }
+      .event .person .person-abbr {
+        display: none;
+      }
+      @container (max-width:95px) {
+        .event.compact .person .person-full,
+        .event.short .person .person-full {
+          display: none;
+        }
+        .event.compact .person .person-abbr,
+        .event.short .person .person-abbr {
+          display: inline;
+        }
+      }
+      .dragging .event {
+        pointer-events: none;
+      }
+      .day-col.drop-target {
+        outline: 2px inset var(--accent);
+      }
+      .now-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #e36b65;
+        z-index: 8;
+        pointer-events: none;
+      }
+      .now-line:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: -3px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #e36b65;
+      }
+      .now-line span {
+        position: absolute;
+        right: 2px;
+        bottom: 3px;
+        font-size: 10px;
+        color: #b94343;
+        background: var(--panel);
+        padding: 1px 3px;
+        border-radius: 3px;
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 11px;
+        margin: 10px 3px 0;
+      }
+      .legend {
+        gap: 12px;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .notice {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-left: 3px solid #d39b42;
+        border-radius: 10px;
+        padding: 11px 14px;
+        margin-bottom: 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .notice[hidden],
+      [hidden] {
+        display: none !important;
+      }
+      .mobile-list {
+        display: none;
+      }
+      .day-picker {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 12px;
+        overflow: auto;
+      }
+      .day-picker button {
+        flex: 1;
+        min-width: 39px;
+        padding: 9px 2px;
+        border-radius: 10px;
+        background: var(--sub);
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .day-picker button[aria-pressed="true"] {
+        background: var(--accent);
+        color: var(--accentText);
+      }
+      .list-event {
+        display: flex;
+        width: 100%;
+        text-align: left;
+        gap: 13px;
+        border-radius: 11px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--event-accent);
+        background: var(--event-bg);
+        color: var(--event-fg);
+        margin-bottom: 9px;
+      }
+      .list-event .ltime {
+        font-size: 12px;
+        min-width: 47px;
+        font-variant-numeric: tabular-nums;
+      }
+      .list-event small {
+        display: block;
+        margin-top: 4px;
+        opacity: 0.9;
+      }
+      .empty {
+        padding: 38px 12px;
+        text-align: center;
+        color: var(--muted);
+      }
+      dialog {
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        padding: 0;
+        background: var(--panel);
+        color: var(--text);
+        width: min(490px, calc(100% - 24px));
+        max-height: 90dvh;
+        box-shadow: 0 18px 80px #0003;
+        overflow: auto;
+      }
+      dialog::backdrop {
+        background: #111b2b66;
+        backdrop-filter: blur(3px);
+      }
+      .dialog-head {
+        position: sticky;
+        top: 0;
+        background: var(--panel);
+        z-index: 2;
+        padding: 17px 20px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .dialog-head h2 {
+        font-size: 19px;
+        letter-spacing: -0.4px;
+      }
+      .dialog-body {
+        padding: 18px 20px;
+        display: grid;
+        gap: 15px;
+      }
+      .dialog-foot {
+        position: sticky;
+        bottom: 0;
+        background: var(--panel);
+        padding: 13px 20px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        z-index: 2;
+      }
+      .field {
+        display: grid;
+        gap: 6px;
+        min-width: 0;
+      }
+      .field > label,
+      .label {
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--muted);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .three {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+      }
+      .time-pair {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .time-pair select {
+        padding: 9px 5px;
+      }
+      .hint {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .detail {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .detail summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .detail .fields {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .theme-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+        gap: 8px;
+      }
+      .theme-option {
+        padding: 9px;
+        display: grid;
+        gap: 6px;
+        justify-items: start;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .theme-option[aria-pressed="true"] {
+        outline: 2px solid var(--accent);
+        outline-offset: -1px;
+      }
+      .palette-sample {
+        width: 100%;
+        height: 24px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        background: var(--bg);
+        border-radius: 5px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+      .palette-sample i:first-child {
+        grid-column: 2;
+        background: var(--line);
+      }
+      .palette-sample i:nth-child(2) {
+        background: var(--accent);
+      }
+      .palette-sample i:last-child {
+        background: var(--text);
+      }
+      #design-options {
+        display: grid;
+        gap: 16px;
+        margin: 12px 0 16px;
+      }
+      #card-style-grid .style-choice {
+        background: var(--panel);
+        color: var(--text);
+        border-color: var(--line);
+      }
+      #card-style-grid .style-choice[aria-pressed="true"] {
+        outline-color: var(--accent);
+        outline-offset: -2px;
+      }
+      #card-style-grid .style-choice small {
+        color: var(--muted);
+      }
+      .sample-grid {
+        display: block;
+        padding: 7px;
+        border-radius: 6px;
+        background: var(--bg);
+      }
+      .sample-card {
+        font-size: 12px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-radius: 6px;
+        overflow: hidden;
+        min-height: 55px;
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--event-accent);
+      }
+      .sample-clock {
+        font-size: 10px;
+        letter-spacing: -0.2px;
+        font-variant-numeric: tabular-nums;
+        padding: 3px 6px;
+      }
+      .sample-card b {
+        padding: 3px 6px;
+      }
+      [data-card-key="outline"] .sample-card {
+        border: 2px solid var(--event-accent);
+      }
+      [data-card-key="accent"] .sample-card {
+        border-color: color-mix(in srgb, var(--event-accent) 72%, var(--line));
+        border-left: 5px solid var(--event-accent);
+      }
+      :is([data-card-key="outline"], [data-card-key="accent"]) .sample-clock {
+        background: var(--event-bg);
+        color: var(--event-fg);
+      }
+      :is([data-card-key="outline"], [data-card-key="accent"]) .sample-card b {
+        margin-block: auto;
+      }
+      :is([data-card-key="filled"], [data-card-key="minimal"]) .sample-clock {
+        order: 1;
+      }
+      [data-card-key="filled"] .sample-card {
+        background: var(--event-bg);
+        color: var(--event-fg);
+        border: 0;
+        border-left: 3px solid var(--event-accent);
+      }
+      @media (max-width: 390px) {
+        .theme-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #card-style-grid .style-choice {
+          padding: 6px;
+        }
+        .sample-grid {
+          padding: 4px;
+        }
+        .sample-clock {
+          padding-inline: 3px;
+        }
+      }
+      .color-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        justify-content: space-between;
+      }
+      .color-row .group {
+        flex: 1;
+      }
+      .color-swatches {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .swatch {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        border: 1px solid #0002;
+      }
+      .swatch[aria-pressed="true"] {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .checkline {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 13px;
+      }
+      .copy-list {
+        max-height: 245px;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px;
+      }
+      .copy-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px;
+        border-bottom: 1px solid var(--grid);
+        font-size: 12px;
+      }
+      .copy-item:last-child {
+        border-bottom: 0;
+      }
+      .copy-item span {
+        flex: 1;
+      }
+      .copy-item small {
+        color: var(--muted);
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--text);
+        color: var(--panel);
+        padding: 11px 17px;
+        border-radius: 12px;
+        z-index: 1000;
+        box-shadow: var(--shadow);
+        max-width: 90vw;
+        font-size: 13px;
+        white-space: pre-line;
+      }
+      .toast[hidden] {
+        display: none;
+      }
+      .screen-mode .pages,
+      .screen-mode .toolbar,
+      .screen-mode .summary,
+      .screen-mode .foot,
+      .screen-mode .actions .hide-screen,
+      .screen-mode .notice {
+        display: none;
+      }
+      .screen-mode .calendar {
+        max-height: calc(100dvh - 90px);
+      }
+      .screen-mode .app {
+        padding: 12px;
+      }
+      .screen-mode .top {
+        margin-bottom: 10px;
+      }
+      .calendar:focus {
+        outline: none;
+      }
+      @media (min-width: 1600px) {
+        .app {
+          padding: 24px 30px;
+        }
+        .calendar {
+          max-height: calc(100dvh - 250px);
+        }
+      }
+      @media (max-width: 700px) {
+        .app {
+          padding: 14px 12px;
+        }
+        .brand h1 {
+          font-size: 22px;
+        }
+        .brand p {
+          font-size: 11px;
+        }
+        .logo {
+          width: 38px;
+          height: 38px;
+        }
+        .actions {
+          gap: 5px;
+        }
+        .actions .btn {
+          padding: 8px;
+          min-height: 36px;
+        }
+        .actions .btn span,
+        .actions .sync {
+          display: none;
+        }
+        .top {
+          gap: 8px;
+          margin-bottom: 10px;
+        }
+        .toolbar {
+          gap: 8px;
+        }
+        .seg {
+          padding: 7px 9px;
+          font-size: 12px;
+        }
+        .summary {
+          padding: 10px;
+          gap: 9px;
+        }
+        .summary-title {
+          gap: 5px;
+        }
+        .summary-info {
+          padding-left: 9px;
+        }
+        .summary-title strong {
+          font-size: 13px;
+        }
+        .summary-info strong {
+          font-size: 12px;
+        }
+        .summary-info small {
+          font-size: 10px;
+        }
+        .calendar {
+          max-height: none;
+          min-height: 0;
+        }
+        .calendar:not(.show-week) .week {
+          display: none;
+        }
+        .calendar:not(.show-week) .mobile-list {
+          display: block;
+          padding: 12px;
+        }
+        .calendar.show-week {
+          max-height: calc(100dvh - 235px);
+          min-height: 250px;
+        }
+        .foot {
+          flex-direction: column;
+        }
+        .legend {
+          gap: 8px;
+        }
+        .screen-mode .calendar {
+          max-height: calc(100dvh - 80px);
+        }
+        .screen-mode .calendar .week {
+          display: block;
+        }
+        .screen-mode .mobile-list {
+          display: none !important;
+        }
+      }
+      @media print {
+        .actions,
+        .pages,
+        .toolbar,
+        .summary,
+        .foot,
+        .notice {
+          display: none !important;
+        }
+        .app {
+          padding: 0;
+        }
+        .calendar {
+          max-height: none;
+          overflow: visible;
+          box-shadow: none;
+        }
+        .week {
+          min-width: 0 !important;
+          display: block !important;
+        }
+        .mobile-list {
+          display: none !important;
+        }
+        body {
+          background: white;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
 
+      /* v2.4: card style independent of the surrounding theme */
+      html[data-theme="outline"] .day-head {
+        background: var(--sub);
+      }
+      html[data-theme="outline"] .half {
+        border-color: #e9ecf0;
+      }
+      html[data-card="outline"] .event,
+      html[data-card="minimal"] .event {
+        background: var(--panel);
+        color: var(--text);
+        box-shadow: none;
+      }
+      /* Outline: fit typography and padding to the actual available card height. */
+      html[data-card="outline"] .event {
+        border: var(--outline-width) solid var(--event-accent);
+        padding: 0;
+        gap: 0;
+        justify-items: stretch;
+        align-content: stretch;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        grid-template-areas: "time" "title" "person";
+        border-radius: 9px;
+        overflow: hidden;
+        line-height: 1.12;
+        --o-inset: 9px;
+      }
+      html[data-card="outline"] .event strong {
+        grid-area: title;
+        padding: var(--o-gap, 7px) var(--o-inset) 0;
+        font-size: var(--o-title, 1em);
+        min-height: 0;
+      }
+      html[data-card="outline"] .event .time {
+        grid-area: time;
+        background: var(--event-bg);
+        color: var(--event-fg);
+        padding: 7px var(--o-inset) 6px;
+        max-width: none;
+        font-size: var(--o-time, 0.83em);
+        min-height: 0;
+      }
+      html[data-card="outline"] .event .person {
+        grid-area: person;
+        color: var(--event-accent);
+        padding: 1px var(--o-inset) var(--o-bottom, 7px);
+        opacity: 1;
+        font-size: var(--o-person, 0.78em);
+        font-weight: 700;
+        min-height: 0;
+      }
+      html[data-card="outline"] .event.roomy,
+      html[data-card="outline"] .event.outline-medium {
+        align-items: start;
+      }
+      html[data-card="outline"] .event.roomy .person,
+      html[data-card="outline"] .event.outline-medium .person {
+        align-self: end;
+      }
+      html[data-card="outline"] .event.outline-medium {
+        --o-inset: 9px;
+        border-width: 2px;
+        border-radius: 7px;
+      }
+      html[data-card="outline"] .event.outline-medium .time {
+        padding: 3px var(--o-inset) 2px;
+      }
+      html[data-card="outline"] .event.outline-medium strong {
+        padding: var(--o-gap, 7px) var(--o-inset) 0;
+      }
+      html[data-card="outline"] .event.outline-medium .person {
+        padding: 1px var(--o-inset) var(--o-bottom, 7px);
+      }
+      html[data-card="outline"] .event.compact {
+        --o-inset: 8px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-areas: "time time" "title person";
+        align-content: stretch;
+        align-items: start;
+        column-gap: 0;
+        border-width: 2px;
+        border-radius: 6px;
+      }
+      html[data-card="outline"] .event.compact strong {
+        padding: var(--o-gap) 3px var(--o-bottom) var(--o-inset);
+        font-size: var(--o-title);
+        align-self: start;
+      }
+      html[data-card="outline"] .event.compact .time {
+        padding: var(--o-strip-pad) var(--o-inset);
+        font-size: var(--o-time);
+      }
+      html[data-card="outline"] .event.compact .person {
+        background: none;
+        color: var(--event-accent);
+        padding: var(--o-gap) var(--o-inset) var(--o-bottom) 1px;
+        justify-self: end;
+        align-self: start;
+        font-size: var(--o-person);
+        font-weight: 700;
+      }
+      html[data-card="outline"] .event.short {
+        --o-inset: 5px;
+        grid-template-areas: "title person";
+        grid-template-rows: auto;
+        align-content: center;
+        column-gap: 0;
+        border-width: 2px;
+        border-radius: 5px;
+      }
+      html[data-card="outline"] .event.short strong {
+        padding: 0 2px 0 var(--o-inset);
+        font-size: var(--o-title);
+      }
+      html[data-card="outline"] .event.short .person {
+        color: var(--event-accent);
+        padding: 0 var(--o-inset) 0 1px;
+        font-size: var(--o-person);
+        font-weight: 700;
+      }
+      html[data-card="outline"] .event.tiny {
+        grid-template-areas: "person";
+        grid-template-rows: auto;
+        align-content: center;
+        border-width: 1px;
+        border-radius: 3px;
+        line-height: 1;
+      }
+      html[data-card="outline"] .event.tiny .person {
+        color: var(--event-accent);
+        padding: 0 3px;
+        font-size: var(--o-person);
+        font-weight: 700;
+      }
+      /* Narrow overlapping cards: recover horizontal space without moving any events. */
+      @container (max-width:95px) {
+        html[data-card="outline"] .event strong,
+        html[data-card="outline"] .event .time,
+        html[data-card="outline"] .event .person {
+          --o-inset: 5px;
+        }
+        html[data-card="outline"] .event.outline-medium .person .person-full {
+          display: none;
+        }
+        html[data-card="outline"] .event.outline-medium .person .person-abbr {
+          display: inline;
+        }
+      }
+      @container (max-width:65px) {
+        html[data-card="outline"] .event strong,
+        html[data-card="outline"] .event .time,
+        html[data-card="outline"] .event .person {
+          --o-inset: 3px;
+        }
+      }
+      html[data-card="minimal"] .event {
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--event-accent);
+      }
+      html[data-card="minimal"] .event .person {
+        color: var(--event-fg);
+      }
+      html[data-card="outline"] .list-event {
+        background: var(--panel);
+        color: var(--text);
+        border: var(--outline-width) solid var(--event-accent);
+        padding: 0;
+        overflow: hidden;
+        gap: 0;
+      }
+      html[data-card="outline"] .list-event .ltime {
+        background: var(--event-bg);
+        color: var(--event-fg);
+        padding: 14px;
+        font-size: 13px;
+      }
+      html[data-card="outline"] .list-event > div:last-child {
+        padding: 12px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-size: 16px;
+      }
+      html[data-card="outline"] .list-event small {
+        color: var(--event-accent);
+        font-weight: 700;
+        font-size: 13px;
+      }
+      html[data-card="minimal"] .list-event small {
+        color: var(--event-fg);
+      }
+      html[data-card="minimal"] .list-event {
+        background: var(--panel);
+        color: var(--text);
+      }
+      .card-style-grid,
+      .paper-style-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .style-choice {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        text-align: left;
+        padding: 9px;
+        min-width: 0;
+        background: var(--panel);
+      }
+      .style-choice[aria-pressed="true"] {
+        outline: 2px solid var(--accent);
+        outline-offset: -1px;
+      }
+      .style-choice strong,
+      .style-choice small {
+        display: block;
+      }
+      .style-choice strong {
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .style-choice small {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 3px;
+        line-height: 1.4;
+      }
+      .style-sample {
+        height: 48px;
+        display: flex;
+        gap: 5px;
+        background: var(--sub);
+        border-radius: 6px;
+        padding: 5px;
+      }
+      .style-sample i {
+        flex: 1;
+        min-width: 0;
+        border-radius: 3px;
+        background: var(--sample-bg);
+        border-left: 3px solid var(--sample-color);
+        position: relative;
+        overflow: hidden;
+      }
+      .style-sample i:after {
+        content: "";
+        position: absolute;
+        left: 4px;
+        right: 5px;
+        top: 15px;
+        height: 2px;
+        background: var(--sample-ink);
+        opacity: 0.6;
+        box-shadow: 0 5px 0 var(--sample-ink);
+      }
+      .style-sample.outline i,
+      .style-sample.mono i {
+        background: var(--sample-panel);
+        border: 1px solid var(--sample-color);
+        border-top: 8px solid var(--sample-bg);
+      }
+      .style-sample.minimal i {
+        background: var(--sample-panel);
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--sample-color);
+      }
+      .style-sample.classic {
+        background: repeating-linear-gradient(
+          0deg,
+          #fff 0 8px,
+          #59616a 8px 9px
+        );
+      }
 
-/* v2.4: card style independent of the surrounding theme */
-html[data-theme=outline] .day-head{background:var(--sub)}
-html[data-theme=outline] .half{border-color:#e9ecf0}
-html[data-card=outline] .event,html[data-card=minimal] .event{background:var(--panel);color:var(--text);box-shadow:none}
-/* Outline: fit typography and padding to the actual available card height. */
-html[data-card=outline] .event{border:var(--outline-width) solid var(--event-accent);padding:0;gap:0;justify-items:stretch;align-content:stretch;grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:'time' 'title' 'person';border-radius:9px;overflow:hidden;line-height:1.12;--o-inset:9px}
-html[data-card=outline] .event strong{grid-area:title;padding:var(--o-gap,7px) var(--o-inset) 0;font-size:var(--o-title,1em);min-height:0}
-html[data-card=outline] .event .time{grid-area:time;background:var(--event-bg);color:var(--event-fg);padding:7px var(--o-inset) 6px;max-width:none;font-size:var(--o-time,.83em);min-height:0}
-html[data-card=outline] .event .person{grid-area:person;color:var(--event-accent);padding:1px var(--o-inset) var(--o-bottom,7px);opacity:1;font-size:var(--o-person,.78em);font-weight:700;min-height:0}
-html[data-card=outline] .event.roomy,html[data-card=outline] .event.outline-medium{align-items:start}
-html[data-card=outline] .event.roomy .person,html[data-card=outline] .event.outline-medium .person{align-self:end}
-html[data-card=outline] .event.outline-medium{--o-inset:9px;border-width:2px;border-radius:7px}
-html[data-card=outline] .event.outline-medium .time{padding:3px var(--o-inset) 2px}
-html[data-card=outline] .event.outline-medium strong{padding:var(--o-gap,7px) var(--o-inset) 0}
-html[data-card=outline] .event.outline-medium .person{padding:1px var(--o-inset) var(--o-bottom,7px)}
-html[data-card=outline] .event.compact{--o-inset:8px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);grid-template-areas:'time time' 'title person';align-content:stretch;align-items:start;column-gap:0;border-width:2px;border-radius:6px}
-html[data-card=outline] .event.compact strong{padding:var(--o-gap) 3px var(--o-bottom) var(--o-inset);font-size:var(--o-title);align-self:start}
-html[data-card=outline] .event.compact .time{padding:var(--o-strip-pad) var(--o-inset);font-size:var(--o-time)}
-html[data-card=outline] .event.compact .person{background:none;color:var(--event-accent);padding:var(--o-gap) var(--o-inset) var(--o-bottom) 1px;justify-self:end;align-self:start;font-size:var(--o-person);font-weight:700}
-html[data-card=outline] .event.short{--o-inset:5px;grid-template-areas:'title person';grid-template-rows:auto;align-content:center;column-gap:0;border-width:2px;border-radius:5px}
-html[data-card=outline] .event.short strong{padding:0 2px 0 var(--o-inset);font-size:var(--o-title)}
-html[data-card=outline] .event.short .person{color:var(--event-accent);padding:0 var(--o-inset) 0 1px;font-size:var(--o-person);font-weight:700}
-html[data-card=outline] .event.tiny{grid-template-areas:'person';grid-template-rows:auto;align-content:center;border-width:1px;border-radius:3px;line-height:1}
-html[data-card=outline] .event.tiny .person{color:var(--event-accent);padding:0 3px;font-size:var(--o-person);font-weight:700}
-/* Narrow overlapping cards: recover horizontal space without moving any events. */
-@container (max-width:95px){
- html[data-card=outline] .event strong,html[data-card=outline] .event .time,html[data-card=outline] .event .person{--o-inset:5px}
- html[data-card=outline] .event.outline-medium .person .person-full{display:none}
- html[data-card=outline] .event.outline-medium .person .person-abbr{display:inline}
-}
-@container (max-width:65px){html[data-card=outline] .event strong,html[data-card=outline] .event .time,html[data-card=outline] .event .person{--o-inset:3px}}
-html[data-card=minimal] .event{border:1px solid var(--line);border-left:3px solid var(--event-accent)}
-html[data-card=minimal] .event .person{color:var(--event-fg)}
-html[data-card=outline] .list-event{background:var(--panel);color:var(--text);border:var(--outline-width) solid var(--event-accent);padding:0;overflow:hidden;gap:0}
-html[data-card=outline] .list-event .ltime{background:var(--event-bg);color:var(--event-fg);padding:14px;font-size:13px}
-html[data-card=outline] .list-event>div:last-child{padding:12px;min-width:0;overflow-wrap:anywhere;font-size:16px}
-html[data-card=outline] .list-event small{color:var(--event-accent);font-weight:700;font-size:13px}html[data-card=minimal] .list-event small{color:var(--event-fg)}
-html[data-card=minimal] .list-event{background:var(--panel);color:var(--text)}
-.theme-preview.outline i{background:var(--panel)!important;border:1px solid var(--sample-color);border-top:8px solid var(--sample-color)}
-.card-style-grid,.paper-style-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.style-choice{border:1px solid var(--line);border-radius:10px;text-align:left;padding:9px;min-width:0;background:var(--panel)}
-.style-choice[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-1px}
-.style-choice strong,.style-choice small{display:block}.style-choice strong{font-size:12px;margin-top:6px}.style-choice small{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
-.style-sample{height:48px;display:flex;gap:5px;background:var(--sub);border-radius:6px;padding:5px}
-.style-sample i{flex:1;min-width:0;border-radius:3px;background:var(--sample-bg);border-left:3px solid var(--sample-color);position:relative;overflow:hidden}
-.style-sample i:after{content:'';position:absolute;left:4px;right:5px;top:15px;height:2px;background:var(--sample-ink);opacity:.6;box-shadow:0 5px 0 var(--sample-ink)}
-.style-sample.outline i,.style-sample.mono i{background:var(--sample-panel);border:1px solid var(--sample-color);border-top:8px solid var(--sample-bg)}
-.style-sample.minimal i{background:var(--sample-panel);border:1px solid var(--line);border-left:3px solid var(--sample-color)}
-.style-sample.classic{background:repeating-linear-gradient(0deg,#fff 0 8px,#59616a 8px 9px)}
+      /* Independent print layout: no dependency on viewport, theme or screen-fit. */
+      #print-sheet {
+        display: none;
+      }
+      .print-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        cursor: pointer;
+        margin-bottom: 10px;
+        background: var(--panel);
+      }
+      .print-option:has(input:checked) {
+        border-color: var(--accent);
+        background: var(--sub);
+      }
+      .print-option input {
+        width: auto;
+        flex: none;
+        accent-color: var(--accent);
+      }
+      .print-option strong,
+      .print-option small {
+        display: block;
+      }
+      .print-option small {
+        color: var(--muted);
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .print-pict {
+        display: flex;
+        gap: 3px;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        flex: none;
+        height: 49px;
+        color: var(--muted);
+      }
+      .print-pict i {
+        display: block;
+        border: 1px solid currentColor;
+        border-radius: 3px;
+        width: 63px;
+        height: 44px;
+        background:
+          repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent 9px,
+            var(--line) 9px,
+            var(--line) 10px
+          ),
+          repeating-linear-gradient(
+            to bottom,
+            var(--panel) 0,
+            var(--panel) 7px,
+            var(--line) 7px,
+            var(--line) 8px
+          );
+      }
+      .print-pict.two i {
+        width: 33px;
+        height: 47px;
+        background:
+          repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent 9px,
+            var(--line) 9px,
+            var(--line) 10px
+          ),
+          repeating-linear-gradient(
+            to bottom,
+            var(--panel) 0,
+            var(--panel) 7px,
+            var(--line) 7px,
+            var(--line) 8px
+          );
+      }
+      .print-tip {
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      @media print {
+        html,
+        body {
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #fff !important;
+          color: #233248 !important;
+          min-height: 0 !important;
+          width: auto !important;
+          height: auto !important;
+          overflow: visible !important;
+          color-scheme: light !important;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        body > .app,
+        body > dialog,
+        body > #toast {
+          display: none !important;
+        }
+        #print-sheet {
+          display: block !important;
+          font-family:
+            Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic",
+            sans-serif;
+        }
+        .p-page {
+          --axis: 14mm;
+          --head: 8mm;
+          --body: 182mm;
+          --title: 10pt;
+          --time: 8pt;
+          --person: 8.2pt;
+          --narrow-title: 8.5pt;
+          --narrow-time: 7.4pt;
+          --narrow-person: 7.8pt;
+          width: 280.5mm;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        .p-page.portrait {
+          --axis: 15mm;
+          --head: 10mm;
+          --body: 265mm;
+          --title: 13.5pt;
+          --time: 10.5pt;
+          --person: 11pt;
+          --narrow-title: 11.5pt;
+          --narrow-time: 9.6pt;
+          --narrow-person: 10pt;
+          width: 193.5mm;
+        }
+        .p-page + .p-page {
+          break-before: page;
+          page-break-before: always;
+        }
+        .p-grid {
+          display: grid;
+          grid-template-columns: var(--axis) repeat(
+              var(--days),
+              minmax(0, 1fr)
+            );
+          border-left: var(--outer-w, 0.3mm) solid var(--outer, #777e87);
+          border-right: var(--outer-w, 0.3mm) solid var(--outer, #777e87);
+        }
+        .p-page.axis-right .p-grid {
+          grid-template-columns: repeat(var(--days), minmax(0, 1fr)) var(
+              --axis
+            );
+        }
+        .p-head {
+          height: var(--head);
+          border-top: var(--outer-w, 0.3mm) solid var(--outer, #777e87);
+          border-bottom: var(--outer-w, 0.3mm) solid var(--outer, #777e87);
+          background: #f5f5f6;
+        }
+        .p-head > div {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
+          font-size: 10pt;
+          border-right: var(--day-w, 0.24mm) solid var(--day-line, #a5abb3);
+        }
+        .portrait .p-head > div {
+          font-size: 13pt;
+        }
+        .p-head > div:last-child,
+        .p-body > div:last-child {
+          border-right: 0;
+        }
+        .p-body {
+          height: var(--body);
+          border-bottom: var(--outer-w, 0.3mm) solid var(--outer, #777e87);
+        }
+        .p-col,
+        .p-axis {
+          position: relative;
+          border-right: var(--day-w, 0.24mm) solid var(--day-line, #a5abb3);
+          height: 100%;
+          min-width: 0;
+        }
+        .p-tick {
+          position: absolute;
+          right: 1.2mm;
+          font-size: 8.5pt;
+          line-height: 1.1;
+          color: #3c4653;
+          font-variant-numeric: tabular-nums;
+          transform: translateY(-50%);
+        }
+        .portrait .p-tick {
+          font-size: 10.5pt;
+        }
+        .axis-right .p-tick {
+          left: 1.2mm;
+          right: auto;
+        }
+        .p-tick:first-child {
+          transform: translateY(0.7mm);
+        }
+        .p-tick:last-child {
+          transform: translateY(-105%);
+        }
+        .p-hour,
+        .p-half {
+          position: absolute;
+          left: 0;
+          right: 0;
+          pointer-events: none;
+        }
+        .p-hour {
+          border-top: var(--hour-w, 0.2mm) solid var(--hour-line, #b5bac1);
+        }
+        .p-half {
+          display: none;
+        }
+        .p-card {
+          position: absolute;
+          background: var(--event-bg);
+          color: var(--event-fg);
+          border-left: 0.8mm solid var(--event-accent);
+          border-radius: 1.4mm;
+          padding: 0.65mm 1mm;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 0.35mm;
+          overflow: hidden;
+          font-size: var(--title);
+          line-height: 1.12;
+        }
+        .portrait .p-card {
+          padding: 0.9mm 1.3mm;
+          gap: 0.6mm;
+          border-left: 1mm solid var(--event-accent);
+          border-radius: 1.8mm;
+        }
+        .p-title {
+          font-weight: 700;
+          overflow-wrap: anywhere;
+        }
+        .p-time {
+          font-size: var(--time);
+          white-space: nowrap;
+          font-variant-numeric: tabular-nums;
+        }
+        .p-person {
+          font-size: var(--person);
+          font-weight: 600;
+          overflow-wrap: anywhere;
+        }
+        .p-card.narrow {
+          font-size: var(--narrow-title);
+          padding: 0.6mm 0.75mm;
+        }
+        .p-card.narrow .p-time {
+          font-size: var(--narrow-time);
+        }
+        .p-card.narrow .p-person {
+          font-size: var(--narrow-person);
+        }
+        .p-card.short {
+          gap: 0;
+          padding: 0.25mm 0.6mm;
+          font-size: 8pt;
+        }
+        .p-card.short .p-time,
+        .p-card.short .p-person {
+          font-size: 7pt;
+        }
+        .portrait .p-card.short {
+          font-size: 10pt;
+        }
+        .portrait .p-card.short .p-time,
+        .portrait .p-card.short .p-person {
+          font-size: 8.5pt;
+        }
+        .p-card.tiny {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: flex-start;
+          gap: 0.6mm;
+          padding: 0 0.4mm;
+          border-radius: 0.5mm;
+          font-size: 6.4pt;
+          line-height: 1;
+        }
+        .portrait .p-card.tiny {
+          font-size: 8pt;
+        }
+        .p-card.tiny .p-title {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .p-card.tiny .p-person {
+          white-space: nowrap;
+          flex: none;
+          font-size: inherit;
+        }
+        .p-card.tiny .p-time {
+          display: none;
+        }
 
-/* Independent print layout: no dependency on viewport, theme or screen-fit. */
-#print-sheet{display:none}
-.print-option{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;margin-bottom:10px;background:var(--panel)}
-.print-option:has(input:checked){border-color:var(--accent);background:var(--sub)}
-.print-option input{width:auto;flex:none;accent-color:var(--accent)}
-.print-option strong,.print-option small{display:block}.print-option small{color:var(--muted);margin-top:4px;font-size:12px;line-height:1.45}
-.print-pict{display:flex;gap:3px;align-items:center;justify-content:center;width:72px;flex:none;height:49px;color:var(--muted)}
-.print-pict i{display:block;border:1px solid currentColor;border-radius:3px;width:63px;height:44px;background:repeating-linear-gradient(to right,transparent 0,transparent 9px,var(--line) 9px,var(--line) 10px),repeating-linear-gradient(to bottom,var(--panel) 0,var(--panel) 7px,var(--line) 7px,var(--line) 8px)}
-.print-pict.two i{width:33px;height:47px;background:repeating-linear-gradient(to right,transparent 0,transparent 9px,var(--line) 9px,var(--line) 10px),repeating-linear-gradient(to bottom,var(--panel) 0,var(--panel) 7px,var(--line) 7px,var(--line) 8px)}
-.print-tip{font-size:12px;line-height:1.6;color:var(--muted)}
-@media print{
- html,body{margin:0!important;padding:0!important;background:#fff!important;color:#233248!important;min-height:0!important;width:auto!important;height:auto!important;overflow:visible!important;color-scheme:light!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- body>.app,body>dialog,body>#toast{display:none!important}
- #print-sheet{display:block!important;font-family:Pretendard,'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}
- .p-page{--axis:14mm;--head:8mm;--body:182mm;--title:10pt;--time:8pt;--person:8.2pt;--narrow-title:8.5pt;--narrow-time:7.4pt;--narrow-person:7.8pt;width:280.5mm;break-inside:avoid;page-break-inside:avoid}
- .p-page.portrait{--axis:15mm;--head:10mm;--body:265mm;--title:13.5pt;--time:10.5pt;--person:11pt;--narrow-title:11.5pt;--narrow-time:9.6pt;--narrow-person:10pt;width:193.5mm}
- .p-page+.p-page{break-before:page;page-break-before:always}
- .p-grid{display:grid;grid-template-columns:var(--axis) repeat(var(--days),minmax(0,1fr));border-left:var(--outer-w,.3mm) solid var(--outer,#777e87);border-right:var(--outer-w,.3mm) solid var(--outer,#777e87)}
- .p-page.axis-right .p-grid{grid-template-columns:repeat(var(--days),minmax(0,1fr)) var(--axis)}
- .p-head{height:var(--head);border-top:var(--outer-w,.3mm) solid var(--outer,#777e87);border-bottom:var(--outer-w,.3mm) solid var(--outer,#777e87);background:#f5f5f6}
- .p-head>div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10pt;border-right:var(--day-w,.24mm) solid var(--day-line,#a5abb3)}.portrait .p-head>div{font-size:13pt}.p-head>div:last-child,.p-body>div:last-child{border-right:0}
- .p-body{height:var(--body);border-bottom:var(--outer-w,.3mm) solid var(--outer,#777e87)}
- .p-col,.p-axis{position:relative;border-right:var(--day-w,.24mm) solid var(--day-line,#a5abb3);height:100%;min-width:0}
- .p-tick{position:absolute;right:1.2mm;font-size:8.5pt;line-height:1.1;color:#3c4653;font-variant-numeric:tabular-nums;transform:translateY(-50%)}
- .portrait .p-tick{font-size:10.5pt}.axis-right .p-tick{left:1.2mm;right:auto}
- .p-tick:first-child{transform:translateY(.7mm)}.p-tick:last-child{transform:translateY(-105%)}
- .p-hour,.p-half{position:absolute;left:0;right:0;pointer-events:none}.p-hour{border-top:var(--hour-w,.2mm) solid var(--hour-line,#b5bac1)}.p-half{display:none}
- .p-card{position:absolute;background:var(--event-bg);color:var(--event-fg);border-left:.8mm solid var(--event-accent);border-radius:1.4mm;padding:.65mm 1mm;display:flex;flex-direction:column;justify-content:center;gap:.35mm;overflow:hidden;font-size:var(--title);line-height:1.12}
- .portrait .p-card{padding:.9mm 1.3mm;gap:.6mm;border-left:1mm solid var(--event-accent);border-radius:1.8mm}
- .p-title{font-weight:700;overflow-wrap:anywhere}.p-time{font-size:var(--time);white-space:nowrap;font-variant-numeric:tabular-nums}.p-person{font-size:var(--person);font-weight:600;overflow-wrap:anywhere}
- .p-card.narrow{font-size:var(--narrow-title);padding:.6mm .75mm}.p-card.narrow .p-time{font-size:var(--narrow-time)}.p-card.narrow .p-person{font-size:var(--narrow-person)}
- .p-card.short{gap:0;padding:.25mm .6mm;font-size:8pt}.p-card.short .p-time,.p-card.short .p-person{font-size:7pt}.portrait .p-card.short{font-size:10pt}.portrait .p-card.short .p-time,.portrait .p-card.short .p-person{font-size:8.5pt}
- .p-card.tiny{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.6mm;padding:0 .4mm;border-radius:.5mm;font-size:6.4pt;line-height:1}.portrait .p-card.tiny{font-size:8pt}.p-card.tiny .p-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p-card.tiny .p-person{white-space:nowrap;flex:none;font-size:inherit}.p-card.tiny .p-time{display:none}
-
- #print-sheet[data-paper=classic]{--outer:#424952;--outer-w:.45mm;--day-line:#626971;--day-w:.33mm;--hour-line:#737981;--hour-w:.28mm}
- #print-sheet[data-paper=modern]{--outer:#525962;--outer-w:.35mm;--day-line:#b0b5bd;--hour-line:#b8bdc3}
- #print-sheet[data-paper=mono]{--outer:#565656;--day-line:#aaa;--hour-line:#bbb}
- #print-sheet[data-paper=outline] .p-card,#print-sheet[data-paper=mono] .p-card{background:#fff;color:#20252b;border:.28mm solid var(--event-accent);padding:0;gap:0;justify-content:flex-start}
- #print-sheet[data-paper=outline] .p-time,#print-sheet[data-paper=mono] .p-time{order:-1;background:var(--event-bg);color:#333b43;padding:.5mm .85mm;line-height:1.1}
- #print-sheet[data-paper=outline] .p-title,#print-sheet[data-paper=mono] .p-title{padding:.5mm .85mm 0;line-height:1.08}
- #print-sheet[data-paper=outline] .p-person,#print-sheet[data-paper=mono] .p-person{color:var(--event-fg);padding:.35mm .85mm .5mm;margin-top:auto;line-height:1.1}
- #print-sheet[data-paper=outline] .portrait .p-card,#print-sheet[data-paper=mono] .portrait .p-card{border-width:.32mm}
- #print-sheet[data-paper=outline] .p-card.narrow .p-time,#print-sheet[data-paper=mono] .p-card.narrow .p-time{padding:.45mm .55mm}
- #print-sheet[data-paper=outline] .p-card.narrow .p-title,#print-sheet[data-paper=mono] .p-card.narrow .p-title{padding:.5mm .55mm 0}
- #print-sheet[data-paper=outline] .p-card.narrow .p-person,#print-sheet[data-paper=mono] .p-card.narrow .p-person{padding:.3mm .55mm .45mm}
- #print-sheet[data-paper=outline] .p-card.short,#print-sheet[data-paper=mono] .p-card.short{justify-content:center}
- #print-sheet[data-paper=outline] .p-card.short>div,#print-sheet[data-paper=mono] .p-card.short>div{padding:0 .45mm;margin:0}
- #print-sheet[data-paper=outline] .p-card.tiny,#print-sheet[data-paper=mono] .p-card.tiny{flex-direction:row;align-items:center;justify-content:space-between;padding:0 .3mm;gap:.3mm}
- #print-sheet[data-paper=outline] .p-card.tiny>div,#print-sheet[data-paper=mono] .p-card.tiny>div{padding:0;margin:0}
- #print-sheet[data-paper=mono] .p-card{--event-accent:#626262!important;--event-bg:#e9e9e9!important;--event-fg:#333!important}
-}
-
-</style>
-<style id="print-page-size">@page{size:A4 landscape;margin:8mm}</style>
-<style>:root{--outline-width:2px}body.locked [data-write],body.locked .shared, [hidden]{display:none!important}
-.locked .day-col{cursor:default}.locked .event{cursor:pointer}
-#lock.unlocked{background:#fff2df;color:#914300;border-color:#f2ca90}
-#guard .field{display:grid;gap:6px;margin-bottom:15px}
-#security{width:100%;margin-bottom:12px}
-#undo{bottom:65px;display:flex;align-items:center;gap:12px;width:max-content}
-#restore{color:var(--text);background:var(--panel);white-space:nowrap}
-@media(max-width:700px){.top,.actions{flex-wrap:wrap}#lock{font-size:12px;padding:6px}}
-@media print{
- body>#undo{display:none!important}
- #print-sheet[data-paper=outline] .p-card.p-card{border-width:var(--outline-width);padding:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:0;align-items:stretch;--in:1.45mm;--space:1.6mm;--band:1.3mm;font-size:11pt}
- #print-sheet[data-paper=outline] .portrait .p-card.p-card{font-size:14.5pt;--band:1.65mm;--space:1.85mm}
- #print-sheet[data-paper=outline] .p-card.narrow{--in:.7mm;font-size:var(--narrow-title)}
- #print-sheet[data-paper=outline] .p-card.p-card .p-time{padding:var(--band) var(--in);font-size:.81em;line-height:1.1;overflow:hidden}
- #print-sheet[data-paper=outline] .p-card.p-card .p-title{padding:var(--space) var(--in) 0;overflow:hidden;line-height:1.12}
- #print-sheet[data-paper=outline] .p-card.p-card .p-person{padding:0 var(--in) var(--space);color:var(--event-accent);font-size:.8em;font-weight:750;margin:0;white-space:nowrap}
- #print-sheet[data-paper=outline] .p-card.medium.medium{--space:.85mm;--band:.75mm;font-size:10pt}
- #print-sheet[data-paper=outline] .portrait .p-card.medium.medium{font-size:13pt}
- #print-sheet[data-paper=outline] .p-card.comp.comp{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;--space:0mm;--band:.4mm;--in:.65mm;font-size:8pt;align-items:center}
- #print-sheet[data-paper=outline] .portrait .p-card.comp.comp{font-size:10pt}
- #print-sheet[data-paper=outline] .comp .p-time{grid-column:1/-1}
- #print-sheet[data-paper=outline] .p-card.tiny.tiny{display:flex;align-items:center;justify-content:space-between;--space:0mm;--in:.35mm;font-size:7pt}
- #print-sheet[data-paper=outline] .p-card.micro.micro{font-size:5.3pt;border-width:1px;border-radius:.35mm}
- #print-sheet[data-paper=outline] .p-card:is(.comp,.tiny,.medium) .p-title{white-space:nowrap;text-overflow:ellipsis}
-}
-</style></head>
-<body><div class="app">
-<header class="top"><div class="brand"><div class="logo" id="brand-icon"></div><div><h1>Our Week</h1><p>우리 가족의 주간 일정</p></div></div><div class="actions"><span class="sync" id="sync" role="status">연결 중</span><button class="btn hide-screen" id="lock">🔒 관리자</button><button class="btn iconbtn hide-screen" id="settings-btn" title="설정" aria-label="설정"></button><button class="btn iconbtn" id="fullscreen-btn" title="전체 화면" aria-label="전체 화면"></button><button class="btn primary hide-screen" id="add-btn" data-write><span>일정 추가</span></button></div></header>
-<nav class="pages" id="pages" aria-label="시간표 페이지"></nav>
-<div class="notice" id="notice" hidden></div>
-<div class="toolbar"><div class="segments" id="filters" aria-label="대상자 필터"></div><div class="group"><button class="btn" id="print-btn" title="시간표 인쇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 12h2"/></svg>A4 인쇄</button><button class="btn" id="fit-btn" title="시간표를 화면 높이에 맞추기">화면 맞춤</button><button class="btn" id="view-btn">주간 보기</button><button class="btn iconbtn" id="page-menu" data-write title="시간표 관리" aria-label="시간표 관리">···</button></div></div>
-<section class="summary" id="summary" aria-label="오늘의 일정"></section>
-<main class="calendar" id="calendar" tabindex="0" aria-label="주간 시간표"><div class="week"><div class="grid day-head" id="grid-header"></div><div class="grid" id="grid-body"></div></div><div class="mobile-list" id="mobile-list"></div></main>
-<footer class="foot"><div class="legend" id="legend"></div><div>09:00 – 21:00 · 빈 칸 클릭으로 추가 · 드래그로 이동</div></footer>
-</div>
-<dialog id="archive" aria-labelledby="archive-title">
-<div class="dialog-head"><h2 id="archive-title">일정 백업 및 복원</h2><button class="btn iconbtn" data-close aria-label="닫기">✕</button></div>
-<div class="dialog-body">
-<section class="vault"><strong>전체 백업</strong>
-<p id="summary-count"></p>
-<p class="hint">모든 시간표와 일정, 장소·픽업·메모, 공용 디자인을 JSON 파일로 저장합니다. 비밀번호는 포함되지 않습니다. 파일은 암호화되지 않으니 안전하게 보관하세요.</p>
-<button class="btn primary" id="export">전체 백업 다운로드</button></section>
-<section class="vault"><strong>백업 파일 복원</strong>
-<p class="hint">기존 시간표를 유지하고 파일 속 시간표마다 새 탭을 만듭니다. 같은 파일을 다시 복원하면 사본이 추가됩니다.</p>
-<label class="btn" for="source-file" style="cursor:pointer">JSON 파일 선택</label>
-<input type="file" id="source-file" accept=".json,application/json" hidden>
-<div id="preview-copy" hidden><p id="copy-info"></p><ul id="copy-pages"></ul>
-<label class="checkline"><input type="checkbox" id="copy-colors"> 백업 당시의 공용 색상을 복원 사본에 고정</label>
-<button class="btn primary" id="import-copy">새 시간표로 복원</button></div></section>
-<div id="archive-status" role="status"></div>
-</div></dialog>
-<style>
-#archive .vault{padding:16px;border:1px solid var(--line);border-radius:15px;margin-bottom:12px;font-size:14px;line-height:1.6}
-#archive p{margin:7px 0 12px}#archive-status{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-#copy-pages{max-height:140px;overflow:auto;padding-left:20px;overflow-wrap:anywhere}
-#archive .checkline{margin:12px 0}#backup-btn{width:100%;margin-bottom:15px}
-</style>
-<dialog id="guard" style="max-width:min(420px,94vw)"><form id="auth-form">
-<div class="dialog-head"><h2 id="auth-title">관리자 모드</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div>
-<div class="dialog-body">
-<p class="hint" id="auth-note"></p>
-<label class="field"><span id="auth-label">비밀번호</span><input type="password" required id="secret" autocomplete="current-password"></label>
-<div id="auth-more">
-<label class="field">새 비밀번호<input type="password" autocomplete="new-password" id="replacement" placeholder="숫자 4~7자리 또는 8자 이상"></label>
-<label class="field">새 비밀번호 확인<input type="password" autocomplete="new-password" id="repeat"></label>
-<label class="checkline"><input type="checkbox" id="locking"> 관리자 잠금 사용</label>
-<label class="field">활동이 없을 때 자동 잠금<select id="idle"><option value="5">5분</option><option value="10">10분</option><option value="30">30분</option><option value="0">사용 안 함</option></select></label></div>
-<div role="alert" id="auth-error" style="color:#d25542"></div></div>
-<div class="dialog-foot"><button type="button" class="btn" data-close>취소</button><button class="btn primary" id="auth-submit">잠금 해제</button></div>
-</form></dialog>
-<div id="undo" role="status" class="toast" hidden><span></span> <button class="btn" id="restore">실행 취소</button></div>
-<dialog id="event-dialog"><form id="event-form"><div class="dialog-head"><h2 id="event-heading">새 일정</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div><div class="dialog-body"><div class="field"><label for="ev-title">일정 제목</label><input id="ev-title" required maxlength="120" placeholder="예: 피아노 학원"></div><div class="two"><div class="field"><label for="ev-person">대상자</label><select id="ev-person"></select></div><div class="field"><label for="ev-day">요일</label><select id="ev-day"></select></div></div><div class="two"><div class="field"><label for="start-h">시작 시간</label><div class="time-pair"><select id="start-h" aria-label="시작 시"></select><span>:</span><select id="start-m" aria-label="시작 분"></select></div></div><div class="field"><label for="end-h">종료 시간</label><div class="time-pair"><select id="end-h" aria-label="종료 시"></select><span>:</span><select id="end-m" aria-label="종료 분"></select></div></div></div><p class="hint" id="duration"></p><div class="field"><label for="ev-location">장소</label><input id="ev-location" maxlength="200" placeholder="학원 이름, 주소 등"></div><div class="field"><label for="ev-pickup">픽업 시간 / 준비물</label><input id="ev-pickup" maxlength="200" placeholder="예: 18:00 픽업, 물병"></div><div class="field"><label for="ev-memo">메모</label><textarea id="ev-memo" maxlength="2000" placeholder="전달 사항"></textarea></div><details class="detail"><summary>개별 일정 디자인</summary><div class="fields"><label class="checkline"><input type="checkbox" id="ev-custom"> 대상자 기본 색상 대신 개별 색상 사용</label><div class="group"><input type="color" id="ev-color" aria-label="개별 색상"><div class="color-swatches" id="ev-swatches"></div></div><div class="three"><div class="field"><label for="ev-font">글꼴</label><select id="ev-font"><option value="default">고딕</option><option value="serif">명조</option></select></div><div class="field"><label for="ev-size">크기</label><select id="ev-size"></select></div><div class="field"><label for="ev-weight">굵기</label><select id="ev-weight"><option value="normal">기본</option><option value="bold">굵게</option></select></div></div></div></details></div><div class="dialog-foot"><button type="button" id="delete-event" class="btn danger" style="margin-right:auto" data-write>삭제</button><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary" id="save-event" data-write>저장</button></div></form></dialog>
-<dialog id="settings-dialog"><form id="settings-form"><div class="dialog-head"><h2>설정</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div><div class="dialog-body"><button type="button" class="btn" id="security">보안 및 관리자 설정</button><div class="shared"><button type="button" class="btn" id="backup-btn" data-write>일정 백업 및 복원</button><div class="field"><div class="label">테마</div><div class="theme-grid" id="theme-grid"></div></div><div class="field"><div class="label">일정 카드 스타일</div><p class="hint">테마와 별개로 선택할 수 있습니다. 테마 기본값은 Outline Planner에서 Outline, 나머지에서 Filled입니다.</p><div class="card-style-grid" id="card-style-grid"></div></div><div class="field"><div class="label">대상자별 색상</div><p class="hint">기본 색상을 변경하면 모든 시간표의 해당 대상자 일정에 적용됩니다. 개별 색상을 지정한 일정은 유지됩니다.</p><div id="person-colors"></div><button type="button" class="btn" id="reset-colors">색상 기본값으로 복원</button></div></div><div class="field"><div class="label">화면 설정 (현재 기기)</div><label class="checkline"><input type="checkbox" id="fit-setting"> 화면 높이에 맞춰 시간표 표시</label><label class="checkline"><input type="checkbox" id="show-summary-setting"> 오늘의 일정 요약 표시</label><label class="checkline"><input type="checkbox" id="show-today-setting"> 오늘 요일 강조 및 현재 시간 표시</label><p class="hint">오늘 요일의 배경색, 오늘 표시와 현재 시간선을 함께 켜거나 끕니다.</p></div><p class="hint" id="settings-hint">테마, 카드 스타일, 색상은 연결된 기기에서 공유됩니다.</p></div><div class="dialog-foot"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary" id="save-settings">저장</button></div></form></dialog>
-<dialog id="page-dialog"><form id="page-form"><div class="dialog-head"><h2 id="page-heading">새 시간표</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div><div class="dialog-body"><div class="field" id="page-name-field"><label for="page-name">시간표 이름</label><input id="page-name" maxlength="60" placeholder="예: 겨울방학 시간표"></div><div id="page-tools" class="group" hidden><button type="button" class="btn" id="import-mode">기존 일정 불러오기</button> <button type="button" class="btn danger" id="remove-page">시간표 삭제</button></div><div id="copy-section" class="field"><label for="copy-source">기존 시간표에서 일정 불러오기</label><select id="copy-source"></select><div id="copy-controls" hidden><label class="checkline"><input type="checkbox" id="copy-all" checked> 전체 선택</label><div id="copy-list" class="copy-list"></div></div><p class="hint">선택한 일정은 복사본으로 추가되며 원본 시간표는 변경되지 않습니다.</p></div></div><div class="dialog-foot"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary" id="save-page" data-write>만들기</button></div></form></dialog>
-<dialog id="print-dialog"><form id="print-form"><div class="dialog-head"><h2>시간표 인쇄</h2><button type="button" class="btn iconbtn" data-close aria-label="닫기">✕</button></div><div class="dialog-body"><p class="print-tip" id="print-scope" style="margin-bottom:12px"></p>
-<label class="print-option"><input type="radio" name="print-layout" value="single"><span class="print-pict" aria-hidden="true"><i></i></span><span><strong>A4 가로 · 1장</strong><small>월~토요일 전체를 한 장에 출력</small></span></label>
-<label class="print-option"><input type="radio" name="print-layout" value="double"><span class="print-pict two" aria-hidden="true"><i></i><i></i></span><span><strong>A4 세로 · 2장</strong><small>월~수 / 목~토로 나누어 크게 출력</small></span></label>
-<div class="field"><div class="label">인쇄 디자인</div><div class="paper-style-grid" id="paper-style-grid"></div><p class="hint">웹 테마와 독립적으로 적용됩니다. 마지막 선택을 현재 브라우저에 기억합니다.</p></div><p class="print-tip">인쇄 설정: A4 · 선택한 방향 · 배율 100% · 머리글/바닥글 해제 · 배경 그래픽 켜기.<br>두 장 출력 시 시간 눈금이 같은 높이로 맞춰지며, 가운데 용지 여백을 잘라 이어 붙일 수 있습니다.</p></div><div class="dialog-foot"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary">인쇄 / PDF 저장</button></div></form></dialog>
-<section id="print-sheet" aria-label="인쇄용 주간 시간표"></section>
-<div id="toast" class="toast" role="status" hidden></div>
-<script>
-const SUPABASE_URL = 'https://oynavzcxlyntkpvsytrb.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_qqu6ruXnxHlaL3EUnSbs6g_cOwHomhK';
-const $=id=>document.getElementById(id), DAYS=['월','화','수','목','금','토'], PEOPLE=['승찬','준서','승찬&준서','가족공통'], DEFAULT_PAGE='00000000-0000-4000-8000-000000000001', START=540, END=1260;
-const DEFAULT_COLORS={'승찬':'#389677','준서':'#5685d0','승찬&준서':'#9b73ce','가족공통':'#d39752'}, SWATCHES=['#389677','#5685d0','#9b73ce','#d39752','#d16d85','#758b4f','#409da5','#818b9d'];
-const THEMES={modern:['Modern Light','#f3f5f9','#dcefe7','#e1ebfb','#eee4fa'],apple:['Apple Minimal','#f7f7f8','#e2f2de','#e1edff','#f7e6ec'],warm:['Warm Family','#f3eee6','#dce7cb','#d8e6ee','#efd9c9'],dark:['Premium Dark','#202a39','#396557','#385681','#644e80'],outline:['Outline Planner','#f7f8fa','#e0f0e8','#e4ecfa','#f0e7fa']};
-const CARD_STYLES={auto:['테마 기본값','테마에 맞춰 자동 선택'],filled:['Filled','파스텔 배경 + 좌측 강조선'],outline:['Outline','흰색/패널 배경 + 컬러 테두리'],minimal:['Minimal','패널 배경 + 좌측 강조선']};
-const PAPER_STYLES={outline:['Outline Planner','컬러 테두리와 시간 띠'],modern:['Modern Paper','부드러운 파스텔 카드'],classic:['Classic Grid','진한 격자와 파스텔 카드'],mono:['Monochrome','흑백 프린터용']};
-const validCard=v=>Object.hasOwn(CARD_STYLES,v)?v:'auto';
-const effectiveCard=(theme,style)=>validCard(style)==='auto'?(theme==='outline'?'outline':'filled'):style;
-// DB theme column accepts only original 4 values. Store new display metadata in the existing JSONB colors field; no schema changes.
-function decodePrefs(v={}){const raw=v.colors||{},theme=v.theme==='modern'&&raw._ow_theme==='outline'?'outline':Object.hasOwn(THEMES,v.theme)?v.theme:'modern';return {theme,cardStyle:validCard(v.cardStyle??raw._ow_card_style),colors:Object.fromEntries(PEOPLE.map(p=>[p,hex(raw[p],DEFAULT_COLORS[p])]))}}
-function encodePrefs(v){return {id:1,theme:v.theme==='outline'?'modern':v.theme,colors:{...v.colors,_ow_theme:v.theme==='outline'?'outline':null,_ow_card_style:validCard(v.cardStyle)}}}
-const ICONS={calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2l2 3 3 .4 2-1 2 3-1.4 2.6.4 3 2 2-2 3-3-.3-2 1.5L14 22h-4l-1-3-2-1.5-3 .3-2-3 2-2 .4-3L3 7l2-3 3 1 2-3z"/>',full:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',exit:'<path d="M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5"/>',plus:'<path d="M12 5v14M5 12h14"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
-const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const readLocal=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};const writeLocal=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const demo=/\/preview\.html$/i.test(location.pathname)||new URLSearchParams(location.search).get('demo')==='1'; const db=!demo&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{global:{fetch:(url,opts={})=>{
- const headers=new Headers(opts.headers);
- if(token&&String(url).startsWith(SUPABASE_URL+'/rest/v1/'))headers.set('x-ow-session',token);
- return fetch(url,{...opts,headers})
-}}}):null;
-let pages=[],events=[],prefs={theme:'modern',cardStyle:'auto',colors:{...DEFAULT_COLORS}},device=readLocal(demo?'ow2-demo-device-v21':'ow2-device-v21',{fit:true,summary:false,today:false}),active=readLocal(demo?'ow2-demo-active':'ow2-active',DEFAULT_PAGE),filter='all',mobileDay=DAYS[new Date().getDay()-1]||'월',viewWeek=false,screen=false,ready=false,legacy=false,editing=null,editPage=null,pageMode='create',draftPrefs=null,hour=60,toastTimer,loadSeq=0,busy=false,refreshTimer;
-const pad=n=>String(n).padStart(2,'0'), mins=t=>{const [h,m]=String(t||'0:0').split(':').map(Number);return h*60+m}, time=n=>`${pad(Math.floor(n/60))}:${pad(n%60)}`, shortTime=t=>String(t||'').slice(0,5), uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(16).slice(2)}`;
-const currentDay=()=>DAYS[new Date().getDay()-1]||null; const currentMin=()=>new Date().getHours()*60+new Date().getMinutes();
-const hex=(x,f='#818b9d')=>/^#[0-9a-f]{6}$/i.test(x||'')?x:f;
-let secure=null, token='', last=0, touched=0, revision=0, undoTimer, trial='', trialState={setup:true,enabled:true,idle:10};
-const writable=()=>!!secure&&(!secure.enabled||!!token);
-function guardUI(){
- document.body.classList.toggle('locked',!writable());
- $('lock').textContent=!secure?'🔒 조회 전용':secure.setup?'🔒 최초 설정':!secure.enabled?'🔓 잠금 꺼짐':token?'🔓 편집 중':'🔒 관리자';
- $('lock').classList.toggle('unlocked',writable());
-}
-async function security(op,secret='',replacement='',minutes=10,locking=true){
- if(demo){
-   if(['save','login'].includes(op)){
-     if(secret!==(trial||'demo'))throw Error('미리보기 비밀번호를 확인하세요.');
-     if(op==='save'){trial=replacement||trial;trialState={setup:false,enabled:locking,idle:minutes}}
-     return {...trialState,token:trialState.enabled?'preview':'',valid:true}
-   }
-   return {...trialState,valid:!!token}
- }
- if(!db)throw Error('연결 상태를 확인하세요.');
- const {data,error}=await db.rpc('ow_security',{op,secret,replacement,minutes,locking});
- if(error)throw Error('보안 설정을 확인할 수 없습니다. admin.sql 실행 및 연결 상태를 확인하세요.');
- if(data.error)throw Error(data.error);
- return data;
-}
-function clearUndo(){clearTimeout(undoTimer);$('undo').hidden=true;$('restore').onclick=null}
-function lockNow(notify=true){
- if(token&&notify&&!demo)fetch(SUPABASE_URL+'/rest/v1/rpc/ow_security',{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json','x-ow-session':token},body:JSON.stringify({op:'logout'}),keepalive:true}).catch(()=>{});
- revision++;token='';clearUndo();document.querySelectorAll('dialog[open]').forEach(d=>d.close());
- guardUI();render();
-}
-function expired(){return token&&secure.idle&&Date.now()-last>=secure.idle*60000}
-async function refreshGuard(op='status',report=false){
- const stamp=revision;
- try{
-  const r=await security(op);
-  if(stamp!==revision)return;
-  const before=writable();secure=r;
-  if((token&&!r.valid)||(before&&r.enabled&&!token)){lockNow(false);return}
-  guardUI();if(before!==writable())render()
- }catch(e){if(stamp!==revision)return;secure=null;lockNow(false);if(report)toast(e.message)}
-}
-function activity(){
- if(expired()){lockNow();toast('자동으로 잠겼습니다.');return}
- if(!token)return;
- last=Date.now();
- if(last-touched>15000){touched=last;refreshGuard('touch')}
-}
-for(const name of ['pointerdown','keydown','wheel','touchstart','pointermove'])window.addEventListener(name,activity,{capture:true,passive:true});
-setInterval(()=>{if(expired())lockNow()},1000);
-setInterval(()=>{if(!document.hidden&&!busy)refreshGuard()},30000);
-window.addEventListener('pagehide',()=>{if(token)lockNow()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(expired())lockNow();else refreshGuard()}});
-async function showSecurity(settings=false){
- await refreshGuard('status',true);if(!secure)return;
- const first=secure.setup,more=settings||first||!secure.enabled;
- $('auth-form').reset();$('auth-error').textContent='';
- $('auth-title').textContent=first?'관리자 비밀번호 설정':more?'보안 및 관리자 설정':'관리자 모드';
- $('auth-label').textContent=first?'최초 설정 코드':'현재 비밀번호';
- $('auth-note').textContent=demo?'미리보기 전용 · 최초 코드는 demo 입니다. 실제 비밀번호를 쓰지 마세요. 새로고침하면 잠금 설정이 초기화됩니다.':first?'Supabase에서 admin.sql 실행 후 나온 setup_code를 입력하세요.':more?'변경하지 않을 때는 새 비밀번호 두 칸을 비워 두세요. 짧은 숫자 암호는 추측하기 쉽습니다. 모든 기기에 적용됩니다. 잠금을 끄면 누구나 일정을 수정할 수 있습니다.':'일정을 편집하려면 관리자 비밀번호를 입력하세요.';
- $('auth-more').hidden=!more;$('replacement').required=first;
- $('locking').checked=secure.enabled;$('idle').value=secure.idle;
- $('auth-submit').textContent=more?'저장':'잠금 해제';
- $('guard').showModal();$('secret').focus()
-}
-$('guard').onclose=()=>$('auth-form').reset();
-$('lock').onclick=()=>token?lockNow():showSecurity();
-$('security').onclick=()=>{$('settings-dialog').close();showSecurity(true)};
-$('auth-form').onsubmit=async e=>{
- e.preventDefault();const save=!$('auth-more').hidden,p=save?$('replacement').value:'',on=$('locking').checked;
- if(save&&(secure.setup||p)&&((p.trim().length<8&&!/^[0-9]{4,7}$/.test(p))||new TextEncoder().encode(p).length>72))return $('auth-error').textContent='숫자 4~7자리 또는 8자 이상, 72바이트 이하로 입력하세요.';
- if(save&&p!==$('repeat').value)return $('auth-error').textContent='새 비밀번호가 일치하지 않습니다.';
- if(save&&!on&&!confirm('잠금을 끄면 누구나 일정을 변경할 수 있습니다. 계속할까요?'))return;
- $('auth-submit').disabled=true;
- try{
- const r=await security(save?'save':'login',$('secret').value,p,+$('idle').value,on);
- if(!$('guard').open)return;
- revision++;secure=r;token=r.token||'';clearUndo();last=touched=Date.now();$('guard').close();guardUI();render();toast(save?'관리자 설정을 저장했습니다.':'편집 모드를 켰습니다.')
- }catch(err){$('auth-error').textContent=err.message}finally{$('auth-submit').disabled=false}
-};
-function offerUndo(old,after){
- if(!writable())return;
- clearUndo();clearTimeout(toastTimer);$('toast').hidden=true;
- $('undo').querySelector('span').textContent=old.title+(after?' · '+after.day_of_week+'요일 '+shortTime(after.start_time)+' 이동':' · 삭제됨');
- $('undo').hidden=false;undoTimer=setTimeout(clearUndo,8000);
- $('restore').onclick=()=>perform(async()=>{
- if(after){
-  const back={day_of_week:old.day_of_week,start_time:old.start_time,end_time:old.end_time};
-  if(demo)Object.assign(events.find(x=>x.id===old.id),back);
-  else await check(await db.from('schedules').update(back).eq('id',old.id).match(after).select('id').single())
- }else if(demo)events.push(old);
- else await check(await db.from('schedules').insert(copyEvent(old,old.page_id)).select('id').single())
- },null,'변경을 되돌렸습니다.')
-}
-$('remove-page').onclick=()=>{
- const target=active;
- if(target===DEFAULT_PAGE||!confirm('이 시간표와 포함된 모든 일정을 삭제할까요? 되돌릴 수 없습니다.'))return;
- perform(async()=>{
- if(demo){pages=pages.filter(p=>p.id!==target);events=events.filter(e=>e.page_id!==target)}
- else await check(await db.rpc('ow_remove_page',{target}));
- active=DEFAULT_PAGE;writeLocal(demo?'ow2-demo-active':'ow2-active',active)
- },$('page-dialog'),'시간표를 삭제했습니다.')
-};
-
-// Our Week 3.1 • v1 archive includes no credentials or session headers.
-let archiveData=null, pendingArchive=false, archiveVersion=0;
-function archiveMessage(text,error=false){
- const el=$('archive-status');el.textContent=text;el.style.color=error?'#c55538':'var(--text)';
- el.scrollIntoView({block:'nearest'});
-}
-function archiveAccess(){
- if(expired()||!writable()||!ready||legacy||busy||!$('archive').open)throw Error('연결과 관리자 잠금 상태를 확인하세요.');
-}
-function clearFile(){
- archiveVersion++;archiveData=null;$('source-file').value='';$('preview-copy').hidden=true;$('copy-colors').checked=false;
-}
-$('archive').onclose=clearFile;
-$('backup-btn').onclick=()=>{
- if(!writable()||busy)return;
- $('settings-dialog').close();clearFile();
- $('summary-count').textContent=(demo?'미리보기 · ':'')+'시간표 '+pages.length+'개 · 일정 '+events.length+'개 · 전체 대상';
- $('archive-status').textContent='';$('archive').showModal()
-};
-async function fingerprint(data){
- if(!globalThis.crypto?.subtle)throw Error('HTTPS로 시간표를 열어주세요.');
- const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(data)));
- return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
-}
-function checkArchive(d){
- const bad=()=>{throw Error('백업 형식이나 일정 연결 정보를 확인하세요. 원본 파일을 선택해 주세요.')};
- if(d?.format!=='ourweek/1'||!Array.isArray(d.pages)||!d.pages.length||!Array.isArray(d.events)||d.count!==d.events.length||!Number.isFinite(Date.parse(d.saved)))bad();
- const ids=new Set();
- for(const p of d.pages){
-  if(!p||typeof p.name!=='string'||!p.name.trim()||typeof p.id!=='string'||!p.id||ids.has(p.id))bad();
-  ids.add(p.id)
- }
- const validTime=t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?$/.test(t);
- for(const e of d.events){
-  if(!e||!ids.has(e.page_id)||typeof e.title!=='string'||typeof e.person_name!=='string'||typeof e.day_of_week!=='string'||!validTime(e.start_time)||!validTime(e.end_time)||mins(e.start_time)>=mins(e.end_time))bad();
-  for(const k of ['location','pickup','memo','color','font_family','font_weight'])if(e[k]!=null&&typeof e[k]!=='string')bad();
-  if(e.font_size!=null&&!Number.isFinite(Number(e.font_size)))bad()
- }
- return d;
-}
-async function archiveJob(job){
- if(pendingArchive)return;
- pendingArchive=true;const v=archiveVersion;
- for(const k of ['export','source-file','import-copy'])$(k).disabled=true;
- try{archiveAccess();await job(v)}
- catch(e){if(v===archiveVersion)archiveMessage(e.message||'처리 실패',true)}
- finally{pendingArchive=false;for(const k of ['export','source-file','import-copy'])$(k).disabled=false}
-}
-async function archiveRPC(fn,args={}){
- const {data,error}=await db.rpc(fn,args);
- if(error)throw Error('서버 처리 실패 ('+(error.code||'연결 오류')+'). upgrade-3.1.sql 적용과 관리자 잠금을 확인하세요. 재시도 전 새로고침해 사본 생성 여부를 확인하세요.');
- return data
-}
-$('export').onclick=()=>archiveJob(async v=>{
- archiveMessage('전체 일정을 확인하고 있습니다…');
- const raw=demo?{pages,events,prefs}:await archiveRPC('ow_snapshot');
- if(!raw?.pages?.length||!raw.events?.length||raw.events.length<events.length||raw.pages.length<pages.length)throw Error('조회 결과가 비어 있거나 화면보다 적어 백업을 중단했습니다. 새로고침 후 조회 권한을 확인하세요.');
- const data=checkArchive({format:'ourweek/1',saved:new Date().toISOString(),count:raw.events.length,pages:raw.pages.map(({id,name})=>({id,name})),events:raw.events.map(e=>copyEvent(e,e.page_id)),prefs:decodePrefs(raw.prefs||{})});
- const sum=await fingerprint(data);if(v!==archiveVersion)return;archiveAccess();
- const url=URL.createObjectURL(new Blob([JSON.stringify({data,sha256:sum},null,2)],{type:'application/json'}));
- const link=document.createElement('a');link.href=url;link.download='OurWeek-'+data.saved.slice(0,19).replace(/:/g,'-')+'Z-'+data.count+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
- archiveMessage('시간표 '+data.pages.length+'개 · 일정 '+data.count+'개 다운로드 요청 완료. 다운로드 폴더에서 확인하세요.')
-});
-$('source-file').onchange=()=>{
- const file=$('source-file').files[0];clearFile();if(!file)return;
- archiveJob(async v=>{
-  if(file.size>25*1024*1024)throw Error('25MB 이하의 백업 파일을 선택하세요.');
-  let pack;try{pack=JSON.parse(await file.text())}catch{throw Error('JSON 파일을 읽을 수 없습니다.')}
-  if(!pack?.data||await fingerprint(pack.data)!==pack.sha256)throw Error('백업 검증 실패 · 파일이 손상되었거나 변경되었습니다.');
-  if(v!==archiveVersion)return;archiveAccess();
-  const d=checkArchive(pack.data);archiveData=d;
-  $('copy-info').textContent=new Date(d.saved).toLocaleString('ko-KR')+' · 일정 '+d.count+'개';
-  $('copy-pages').replaceChildren(...d.pages.map(p=>{const li=document.createElement('li');li.textContent=p.name+' · '+d.events.filter(e=>e.page_id===p.id).length+'개';return li}));
-  $('preview-copy').hidden=false;archiveMessage('파일 확인 완료 · 현재 공용 설정과 비밀번호는 유지됩니다.')
- })
-};
-$('import-copy').onclick=()=>archiveJob(async v=>{
- const d=archiveData;if(!d||!confirm('시간표 '+d.pages.length+'개와 일정 '+d.count+'개를 새 탭으로 추가할까요?'))return;
- archiveAccess();const colors=decodePrefs(d.prefs||{}).colors;
- const rows=d.events.map(e=>{
-  const row=copyEvent(e,e.page_id);
-  if($('copy-colors').checked&&!row.use_custom_color&&Object.hasOwn(colors,row.person_name)){row.use_custom_color=true;row.color=colors[row.person_name]}
-  return row
- });
- let first;
- busy=true;setWritable();
- try{
-  if(demo){
-   const map=new Map(d.pages.map(p=>[p.id,uid()]));first=map.get(d.pages[0].id);
-   pages=pages.concat(d.pages.map(p=>({id:map.get(p.id),name:p.name+' (복원)'})));
-   events=events.concat(rows.map(e=>({...e,id:uid(),page_id:map.get(e.page_id)})));demoSave()
-  }else{
-   const r=await archiveRPC('ow_restore_v31',{doc:{format:d.format,pages:d.pages,events:rows,count:d.count}});first=r.first
-  }
-  clearUndo();active=first;filter='all';writeLocal(demo?'ow2-demo-active':'ow2-active',active);
-  if(v===archiveVersion)$('archive').close();
-  await load();toast(pages.some(p=>p.id===first)?'일정 '+d.count+'개를 새 시간표로 복원했습니다.':'복원 요청 완료 · 새로고침해서 확인하세요.')
- }finally{busy=false;setWritable()}
-});
-
-function rgb(h){h=hex(h);return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}function mix(a,b,w){const x=rgb(a),y=rgb(b);return '#'+x.map((n,i)=>Math.round(n*(1-w)+y[i]*w).toString(16).padStart(2,'0')).join('')}
-function luminance(h){return rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
-function paint(e){const c=(e.use_custom_color||legacy)?hex(e.color):hex(prefs.colors[e.person_name],DEFAULT_COLORS[e.person_name]||'#818b9d'), dark=prefs.theme==='dark', bg=mix(c,dark?'#202a39':'#ffffff',dark?.64:.79), fg=luminance(bg)>.35?mix(c,'#172333',.72):mix(c,'#ffffff',.8);return `--event-accent:${c};--event-bg:${bg};--event-fg:${fg}`}
-function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,5000)}
-function status(s,kind=''){$('sync').textContent=s;$('sync').className='sync '+kind}
-function notice(s){$('notice').textContent=s;$('notice').hidden=!s}
-function setWritable(){document.querySelectorAll('[data-write]').forEach(el=>el.disabled=!writable()||!ready||legacy||busy)}
-function fail(e){refreshGuard();toast('처리하지 못했습니다. '+(e?.message||e));status('동기화 확인 필요','bad')}
-function demoSeed(){const raw=[['월','15:00','18:00','탑티어수학',0],['월','15:30','16:30','헤이그학원',1],['월','17:30','19:00','영어과외',1],['월','19:00','20:00','스케이트',2],['화','15:30','16:30','영어',1],['화','16:30','17:30','영어',0],['화','17:00','18:00','피아노',1],['화','19:00','20:30','수학과외',0],['수','13:00','14:00','농구',0],['수','16:00','17:00','놀이치료',0],['수','16:00','17:00','씽크빅',1],['수','18:30','20:00','자라다미술학원',2],['목','14:30','16:00','방과후목요축구',0],['목','16:00','17:00','영어',0],['목','17:00','18:00','영어',1],['금','15:00','18:00','탑티어수학',0],['금','15:30','16:30','피아노',1],['금','17:30','19:00','영어',1],['금','19:00','20:00','농구',0]];return {pages:[{id:DEFAULT_PAGE,name:'기본 시간표'}],events:raw.map((r,i)=>({id:'demo-'+i,page_id:DEFAULT_PAGE,day_of_week:r[0],start_time:r[1],end_time:r[2],title:r[3],person_name:PEOPLE[r[4]],font_size:14})),prefs}}
-function demoSave(){writeLocal('ow2-demo',{pages,events,prefs})}
-async function readSchedules(){let rows=[];for(let offset=0;;offset+=500){const r=await db.from('schedules').select('*').order('id').range(offset,offset+499);if(r.error)return r;rows.push(...r.data);if(r.data.length<500)return {data:rows,error:null}}}
-async function load(){const seq=++loadSeq;if(demo){const d=readLocal('ow2-demo',demoSeed());pages=d.pages;events=d.events;prefs=decodePrefs(d.prefs);ready=true;status('미리보기 · 이 기기','ok');notice('미리보기 모드: 첨부 화면의 예시 일정입니다. 실제 Supabase 데이터에는 연결하지 않습니다.');}else if(!db){status('연결 실패','bad');notice('Supabase 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.');ready=false;}else{try{const [p,s,e]=await Promise.all([db.from('schedule_pages').select('*').order('created_at').order('id'),db.from('schedule_preferences').select('*').eq('id',1).maybeSingle(),readSchedules()]);if(seq!==loadSeq)return;if(e.error)throw e.error;if(p.error||s.error){const err=p.error||s.error;if(!['42P01','PGRST205','PGRST204'].includes(err.code))throw err;legacy=true;pages=[{id:DEFAULT_PAGE,name:'기본 시간표'}];events=e.data.map(x=>({...x,page_id:DEFAULT_PAGE}));ready=true;status('기존 DB · 읽기 전용','bad');notice('DB 업데이트 SQL 실행 후 새 기능을 사용할 수 있습니다. 기존 일정은 읽기 전용으로 표시합니다.');}else{legacy=false;pages=p.data;events=e.data;const v=s.data||{};prefs=decodePrefs(v);ready=true;status('동기화 연결','ok');notice('');}}catch(e){if(seq!==loadSeq)return;ready=false;status('연결 실패','bad');notice('일정을 불러오지 못했습니다. '+e.message+' — 새로고침 후 다시 시도하세요.');}}if(!pages.some(p=>p.id===active))active=pages[0]?.id||DEFAULT_PAGE;render();setWritable()}
-function subscribe(){if(!db)return;const ch=db.channel('our-week-v2');['schedules','schedule_pages','schedule_preferences'].forEach(table=>ch.on('postgres_changes',{event:'*',schema:'public',table},()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(load,150)}));ch.subscribe(s=>{if(s==='SUBSCRIBED'&&ready&&!legacy)status('실시간 동기화','ok');else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){if(ready&&!legacy)status('자동 갱신 대기','bad')}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden&&!busy)load()},60000)}
-function render(){document.documentElement.dataset.theme=prefs.theme;document.documentElement.dataset.card=effectiveCard(prefs.theme,prefs.cardStyle);renderPages();renderFilters();renderSummary();renderGrid();renderMobile();renderLegend();setWritable()}
-function renderPages(){$('pages').innerHTML=pages.map(p=>`<button class="page-tab" data-page="${esc(p.id)}" aria-selected="${p.id===active}">${esc(p.name)}</button>`).join('')+`<button class="add-page" id="new-page" data-write ${!ready||legacy||busy?'disabled':''}>＋ 시간표 추가</button>`;$('pages').querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{active=b.dataset.page;writeLocal(demo?'ow2-demo-active':'ow2-active',active);render()});$('new-page').onclick=()=>openPage('create')}
-function renderFilters(){$('filters').innerHTML=[['all','전체'],['승찬','승찬'],['준서','준서'],['승찬&준서','승찬&준서']].map(([k,n])=>`<button class="seg" data-filter="${k}" aria-pressed="${k===filter}">${k==='all'?'':`<i class="dot" style="background:${hex(prefs.colors[k])}"></i>`}${n}</button>`).join('');$('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;renderFilters();renderGrid();renderMobile();renderSummary()})}
-function renderLegend(){$('legend').innerHTML=PEOPLE.map(p=>`<span><i class="dot" style="background:${hex(prefs.colors[p])}"></i>${esc(p==='가족공통'?'가족 공통':p)}</span>`).join('')}
-function visible(){return events.filter(e=>(e.page_id||DEFAULT_PAGE)===active&&(filter==='all'||(filter==='승찬'||filter==='준서'?[filter,'승찬&준서','가족공통'].includes(e.person_name):e.person_name===filter)))}
-function sortEvents(a,b){return mins(a.start_time)-mins(b.start_time)||PEOPLE.indexOf(a.person_name)-PEOPLE.indexOf(b.person_name)||mins(b.end_time)-mins(a.end_time)}
-function layout(list){const groups=[];let cluster=[],end=-1;for(const e of [...list].sort(sortEvents)){if(cluster.length&&mins(e.start_time)>=end){groups.push(cluster);cluster=[];end=-1}cluster.push(e);end=Math.max(end,mins(e.end_time))}if(cluster.length)groups.push(cluster);return groups.flatMap(g=>{const lanes=[];let out=[];const both=g.some(e=>e.person_name==='승찬')&&g.some(e=>e.person_name==='준서');if(both)lanes.push([],[]);for(const e of g){const preferred=both&&e.person_name==='준서'?1:0;let order=Array.from({length:lanes.length},(_,i)=>i).sort((a,b)=>(a===preferred?-1:b===preferred?1:a-b));let lane=order.find(i=>!lanes[i].length||mins(lanes[i].at(-1).end_time)<=mins(e.start_time));if(lane===undefined){lane=lanes.length;lanes.push([])}lanes[lane].push(e);out.push({e,lane})}return out.map(o=>({...o,count:lanes.length}))})}
-function fitHeight(){const c=$('calendar');let room=innerHeight-c.getBoundingClientRect().top-48;const weekMode=matchMedia('(min-width:701px)').matches||c.classList.contains('show-week')||screen;c.style.maxHeight=weekMode?Math.max(260,room)+'px':'none';hour=device.fit?Math.max(34,Math.min(86,Math.floor((room-50)/12))):72;document.documentElement.style.setProperty('--hour',hour+'px');$('fit-btn').textContent=device.fit?'화면 맞춤 ✓':'화면 맞춤';$('fit-btn').setAttribute('aria-pressed',String(device.fit))}
-function cardEvent(e,lane,count){let start=Math.max(START,mins(e.start_time)),end=Math.min(END,mins(e.end_time));if(end<=start)return null;const px=(end-start)*hour/60;const el=document.createElement('button');const available=Math.max(5,px-2), font=Math.min(20,Math.max(10,Number(e.font_size)||14));const outline=effectiveCard(prefs.theme,prefs.cardStyle)==='outline';let mode=available<13?'tiny':available<27?'short':available<Math.max(46,font*2.85+8)?'compact':'roomy',outlineVars='';if(outline){// Keep the saved font size unchanged; enlarge Outline typography for screen cards.
-const target=Math.min(22,font+2),t=Math.max(10,target*.82),p=Math.max(11,target*.80),sum=(target+t+p)*1.12;
-let tf=target,tm=t,pf=p,gap=7,bottom=7,stripPad=2;
-// Reserve actual border/padding space before choosing type size. Prefer a two-row
-// card over squeezing three lines and losing the shared 7px breathing room.
-const roomyMin=Math.ceil(sum+34); // border 4, strip 13, title 7, name 1+7, safety 2
-const mediumMin=Math.ceil(Math.max(60,sum*.78+26)); // border 4, strip 5, title 7, name 1+7, safety 2
-mode=available<13?'tiny':available<27?'short':available<mediumMin?'compact':available<roomyMin?'outline-medium':'roomy';
-if(mode==='outline-medium'){const scale=Math.min(1,(available-26)/sum);tf*=scale;tm*=scale;pf*=scale}
-else if(mode==='compact'){
-  stripPad=available>=44?2:1;
-  // Keep 7px above/below the second row if room permits. Otherwise reduce
-  // spacing symmetrically while reserving readable text (rather than clipping).
-  const minText=(Math.min(target,12)+Math.min(t,11))*1.12;
-  gap=bottom=Math.max(1,Math.min(7,Math.floor((available-4-2*stripPad-1-minText)/2)));
-  const cap=Math.max(1,(available-4-2*stripPad-gap-bottom-1)/2.24);
-  tf=Math.min(target,cap);tm=Math.min(t,cap);pf=Math.min(p,cap);
-}
-else if(mode==='short'){const cap=(available-5)/1.12;tf=Math.min(target,14,cap);pf=Math.min(p,12,cap)}
-else if(mode==='tiny'){pf=Math.min(10,available-2)}outlineVars=`--o-title:${tf}px;--o-time:${tm}px;--o-person:${pf}px;--o-gap:${gap}px;--o-bottom:${bottom}px;--o-strip-pad:${stripPad}px;`;}el.className='event '+mode;el.style.cssText=paint(e)+`;top:${(start-START)*hour/60+1}px;height:${Math.max(5,px-2)}px;left:calc(${lane*100/count}% + 3px);width:calc(${100/count}% - 6px);font-size:${font}px;--card-height:${available}px;${outlineVars}`;if(String(e.font_family).includes('Serif'))el.style.fontFamily="'Noto Serif KR',serif";if(e.font_weight==='bold')el.style.fontWeight='700';el.innerHTML=`<strong>${esc(e.title)}</strong><span class="time">${esc(shortTime(e.start_time))}${outline?'–':' – '}${esc(shortTime(e.end_time))}</span><span class="person"><span class="person-full">${esc(e.person_name)}</span><span class="person-abbr">${esc(e.person_name==='승찬&준서'?'둘이':e.person_name==='가족공통'?'가족':e.person_name)}</span></span>`;el.setAttribute('aria-label',`${e.title}, ${e.person_name}, ${shortTime(e.start_time)}–${shortTime(e.end_time)}`);el.title=`${e.title} · ${e.person_name}\n${shortTime(e.start_time)}–${shortTime(e.end_time)}${e.location?'\n'+e.location:''}`;el.onclick=x=>{x.stopPropagation();openEvent(e)};el.draggable=writable()&&ready&&!legacy&&!screen;el.ondragstart=x=>{if(!writable()||busy)return x.preventDefault();x.dataTransfer.setData('application/x-ourweek',String(e.id));x.dataTransfer.effectAllowed='move';document.body.classList.add('dragging')};el.ondragend=()=>{document.body.classList.remove('dragging');document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'))};return el}
-let renderedDay=null;
-function renderGrid(){fitHeight();const d=device.today?currentDay():null;renderedDay=d;$('grid-header').innerHTML='<div class="axis-title">TIME</div>'+DAYS.map(x=>`<div class="${x===d?'today':''}">${x}요일${x===d?'<span class="today-label">오늘</span>':''}</div>`).join('');const body=$('grid-body');body.innerHTML='';const axis=document.createElement('div');axis.className='axis';for(let h=9;h<=21;h++){const t=document.createElement('span');t.className='tick';t.style.top=(h-9)*hour+'px';t.textContent=pad(h)+':00';axis.append(t)}body.append(axis);const es=visible();for(const day of DAYS){const col=document.createElement('div');col.className='day-col '+(day===d?'today':'');col.dataset.day=day;for(let h=0;h<12;h++){const half=document.createElement('div');half.className='half';half.style.top=(h+.5)*hour+'px';col.append(half)}const slot=x=>Math.min(END-30,Math.max(START,START+Math.floor((x.clientY-col.getBoundingClientRect().top)/hour*2)*30));col.onclick=x=>{if(ready&&!legacy&&!screen&&x.target===col)openEvent(null,day,slot(x))};col.ondragover=x=>{if(!writable()||!ready||legacy)return;x.preventDefault();col.classList.add('drop-target')};col.ondragleave=()=>col.classList.remove('drop-target');col.ondrop=x=>{x.preventDefault();col.classList.remove('drop-target');document.body.classList.remove('dragging');moveEvent(x.dataTransfer.getData('application/x-ourweek'),day,slot(x))};for(const {e,lane,count} of layout(es.filter(e=>e.day_of_week===day))){const el=cardEvent(e,lane,count);if(el)col.append(el)}body.append(col)}renderNow()}
-function renderNow(){document.querySelectorAll('.now-line').forEach(x=>x.remove());if(!device.today)return;const m=currentMin(),d=currentDay();if(!d||m<START||m>=END)return;const col=document.querySelector(`.day-col[data-day="${d}"]`);if(!col)return;const el=document.createElement('div');el.className='now-line';el.style.top=(m-START)*hour/60+'px';el.innerHTML=`<span>${time(m)}</span>`;col.append(el)}
-function renderSummary(){$('summary').hidden=!device.summary;const d=currentDay(),m=currentMin(),today=visible().filter(e=>e.day_of_week===d).sort(sortEvents),running=today.filter(e=>mins(e.start_time)<=m&&mins(e.end_time)>m),next=today.filter(e=>mins(e.start_time)>m);const first=running.length?running:next.filter(e=>mins(e.start_time)===mins(next[0]?.start_time));const desc=first.length?first.map(e=>`${e.title} (${e.person_name})`).join(' · '):'오늘 남은 일정 없음';const detail=first.length?first.map(e=>`${shortTime(e.start_time)}–${shortTime(e.end_time)}`).filter((v,i,a)=>a.indexOf(v)===i).join(' · '):'편안한 하루 보내세요';$('summary').innerHTML=`<div class="summary-title">${icon('clock')}<div><small>${d?d+'요일':'일요일'}</small><strong>오늘의 일정</strong></div></div><div class="summary-info"><small>전체 ${today.length}개 · 남은 ${today.filter(e=>mins(e.end_time)>m).length}개</small><strong>${running.length?'진행 중':next.length?'다음 일정':'일정 종료'} · ${esc(desc)}</strong><small>${esc(detail)}</small></div>`}
-function renderMobile(){const m=$('mobile-list');m.innerHTML=`<div class="day-picker">${DAYS.map(d=>`<button data-day="${d}" aria-pressed="${d===mobileDay}">${d}</button>`).join('')}</div><div id="list-items"></div><button class="btn" id="mobile-add" data-write>＋ ${mobileDay}요일 일정 추가</button>`;m.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{mobileDay=b.dataset.day;renderMobile()});const list=$('list-items'),es=visible().filter(e=>e.day_of_week===mobileDay).sort(sortEvents);if(!es.length)list.innerHTML='<div class="empty">등록된 일정이 없습니다.</div>';for(const e of es){const b=document.createElement('button');b.className='list-event';b.style.cssText=paint(e);b.innerHTML=`<div class="ltime">${esc(shortTime(e.start_time))}<br>${esc(shortTime(e.end_time))}</div><div><strong>${esc(e.title)}</strong><small>${esc(e.person_name)}${e.location?' · '+esc(e.location):''}</small></div>`;b.onclick=()=>openEvent(e);list.append(b)}$('mobile-add').onclick=()=>openEvent(null,mobileDay,START);setWritable()}
-function option(v,t=v){return `<option value="${esc(v)}">${esc(t)}</option>`}function fillTime(prefix,n){const h=Math.floor(n/60),m=n%60;$(prefix+'-h').innerHTML=Array.from({length:prefix==='start'?12:13},(_,i)=>option(pad(9+i))).join('');if(h<9||h>21||(prefix==='start'&&h===21))$(prefix+'-h').insertAdjacentHTML('beforeend',option(pad(h)));$(prefix+'-h').value=pad(h);fillMinutes(prefix,m)}
-function fillMinutes(prefix,m=0){const end=$(prefix+'-h').value==='21';let ms=end?[0]:[0,10,20,30,40,50];if(!ms.includes(m)&&!end)ms=[...ms,m].sort((a,b)=>a-b);$(prefix+'-m').innerHTML=ms.map(v=>option(pad(v))).join('');$(prefix+'-m').value=pad(end?0:m)}
-function selectedTime(p){return Number($(p+'-h').value)*60+Number($(p+'-m').value)}
-function duration(){const s=selectedTime('start'),e=selectedTime('end');$('duration').textContent=e>s?`소요 시간 ${Math.floor((e-s)/60)?Math.floor((e-s)/60)+'시간 ':''}${(e-s)%60?(e-s)%60+'분':''}`:'종료 시간은 시작 시간보다 늦어야 합니다.'}
-function openEvent(e=null,day=mobileDay,start=START){if(!e&&(!writable()||!ready||legacy||busy))return;$('event-form').querySelectorAll('input,select,textarea,.swatch').forEach(x=>x.disabled=!writable());editing=e?.id??null;editPage=active;$('event-heading').textContent=!writable()?'일정 상세':e?'일정 상세 / 수정':'새 일정';$('ev-title').value=e?.title||'';$('ev-person').value=e?.person_name||(filter==='all'?'승찬':filter);$('ev-day').value=e?.day_of_week||day;fillTime('start',e?mins(e.start_time):start);fillTime('end',e?mins(e.end_time):Math.min(END,start+60));$('ev-location').value=e?.location||'';$('ev-pickup').value=e?.pickup||'';$('ev-memo').value=e?.memo||'';$('ev-custom').checked=!!e?.use_custom_color;$('ev-color').value=hex(e?.color,prefs.colors[$('ev-person').value]);$('ev-font').value=String(e?.font_family).includes('Serif')?'serif':'default';$('ev-size').value=String(e?.font_size||14);$('ev-weight').value=e?.font_weight==='bold'?'bold':'normal';$('delete-event').hidden=!e;document.querySelector('#event-dialog details').open=false;duration();$('event-dialog').showModal();setWritable()}
-function payload(){return {page_id:editPage,title:$('ev-title').value.trim(),person_name:$('ev-person').value,day_of_week:$('ev-day').value,start_time:time(selectedTime('start')),end_time:time(selectedTime('end')),color:$('ev-custom').checked?$('ev-color').value:hex(prefs.colors[$('ev-person').value]),use_custom_color:$('ev-custom').checked,font_size:Number($('ev-size').value),font_family:$('ev-font').value==='serif'?"'Noto Serif KR', serif":"'Inter', 'Noto Sans KR', sans-serif",font_weight:$('ev-weight').value,location:$('ev-location').value.trim(),pickup:$('ev-pickup').value.trim(),memo:$('ev-memo').value.trim()}}
-async function perform(fn,dialog,message,undo){if(expired())lockNow();if(!writable()||busy||!ready||legacy)return;clearUndo();busy=true;setWritable();try{await fn();if(dialog)dialog.close();if(demo)demoSave();await load();if(undo)undo();else toast(message)}catch(e){fail(e)}finally{busy=false;setWritable()}}
-async function check(res){if(res.error)throw res.error;return res.data}
-$('event-form').onsubmit=x=>{x.preventDefault();const p=payload(),s=mins(p.start_time),e=mins(p.end_time);if(!p.title||s<START||e>END||s>=e)return toast('제목과 시작·종료 시간(09:00–21:00)을 확인하세요.');const id=editing;perform(async()=>{if(demo){if(id!==null)events=events.map(e=>e.id===id?{...e,...p}:e);else events.push({...p,id:uid()})}else if(id!==null)await check(await db.from('schedules').update(p).eq('id',id).select('id').single());else await check(await db.from('schedules').insert(p).select('id').single())},$('event-dialog'),'일정을 저장했습니다.')};
-$('delete-event').onclick=()=>{if(editing===null||!confirm('이 일정을 삭제하시겠습니까?'))return;const id=editing,old={...events.find(e=>e.id===id)};perform(async()=>{if(demo)events=events.filter(e=>e.id!==id);else Object.assign(old,await check(await db.from('schedules').delete().eq('id',id).select('*').single()))},$('event-dialog'),'일정을 삭제했습니다.',()=>offerUndo(old))};
-function moveEvent(id,day,start){const e=events.find(x=>String(x.id)===id&&(x.page_id||DEFAULT_PAGE)===active);if(!writable()||!e||screen)return;const dur=mins(e.end_time)-mins(e.start_time);if(dur<=0||dur>END-START)return;start=Math.floor(Math.min(start,END-dur)/30)*30;if(start<START)return;const old={...e},p={day_of_week:day,start_time:time(start),end_time:time(start+dur)};perform(async()=>{if(demo)Object.assign(e,p);else await check(await db.from('schedules').update(p).eq('id',e.id).select('id').single())},null,'일정을 이동했습니다.',()=>offerUndo(old,p))}
-function styleSample(style,colors,theme='modern'){const dark=theme==='dark',panel=dark?'#202a39':theme==='warm'?'#fffcf7':'#fff';return `<div class="style-sample ${style}">${PEOPLE.slice(0,3).map(p=>{const c=style==='mono'?'#666666':hex(colors[p],DEFAULT_COLORS[p]);return `<i style="--sample-color:${c};--sample-bg:${mix(c,panel,.76)};--sample-panel:${panel};--sample-ink:${dark?'#eef3fa':'#26313e'}"></i>`}).join('')}</div>`}
-function renderCardOptions(){$('card-style-grid').innerHTML=Object.entries(CARD_STYLES).map(([k,t])=>`<button type="button" class="style-choice" data-card-key="${k}" aria-pressed="${validCard(draftPrefs.cardStyle)===k}">${styleSample(effectiveCard(draftPrefs.theme,k),draftPrefs.colors,draftPrefs.theme)}<strong>${t[0]}</strong><small>${t[1]}</small></button>`).join('');$('card-style-grid').querySelectorAll('button').forEach(b=>b.onclick=()=>{draftPrefs.cardStyle=b.dataset.cardKey;renderCardOptions()})}
-function renderThemeOptions(){$('theme-grid').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button type="button" class="theme-option" data-theme-key="${k}" aria-pressed="${draftPrefs.theme===k}"><div class="theme-preview ${k==='outline'?'outline':''}" style="background:${t[1]}">${t.slice(2).map((c,i)=>`<i style="background:${c};--sample-color:${DEFAULT_COLORS[PEOPLE[i]]}"></i>`).join('')}</div>${t[0]}</button>`).join('');$('theme-grid').querySelectorAll('button').forEach(b=>b.onclick=()=>{draftPrefs.theme=b.dataset.themeKey;renderThemeOptions();renderCardOptions()})}
-function renderColorSettings(){$('person-colors').innerHTML='';for(const p of PEOPLE){const r=document.createElement('div');r.className='color-row';r.style.marginBottom='8px';r.innerHTML=`<div class="group"><i class="dot" style="background:${hex(draftPrefs.colors[p])}"></i><strong>${esc(p)}</strong></div><div class="color-swatches">${SWATCHES.slice(0,5).map(c=>`<button type="button" class="swatch" style="background:${c}" data-color="${c}" aria-label="${c}" aria-pressed="${draftPrefs.colors[p]===c}"></button>`).join('')}</div><input type="color" value="${hex(draftPrefs.colors[p])}" aria-label="${esc(p)} 색상">`;r.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{draftPrefs.colors[p]=b.dataset.color;renderColorSettings();renderCardOptions()});r.querySelector('input').onchange=x=>{draftPrefs.colors[p]=x.target.value;renderColorSettings();renderCardOptions()};$('person-colors').append(r)}}
-$('settings-btn').onclick=()=>{draftPrefs={theme:prefs.theme,cardStyle:validCard(prefs.cardStyle),colors:{...prefs.colors}};renderThemeOptions();renderCardOptions();renderColorSettings();$('fit-setting').checked=device.fit;$('show-summary-setting').checked=device.summary;$('show-today-setting').checked=!!device.today;$('settings-hint').textContent=!writable()?'공용 디자인은 관리자 모드에서 변경할 수 있습니다.':legacy||!ready?'연결이 완료되기 전에는 화면 설정만 저장할 수 있습니다.':demo?'미리보기 설정은 현재 브라우저에만 저장됩니다.':'테마, 카드 스타일, 색상은 연결된 기기에서 공유됩니다.';$('settings-dialog').showModal()};$('reset-colors').onclick=()=>{draftPrefs.colors={...DEFAULT_COLORS};renderColorSettings();renderCardOptions()};$('settings-form').onsubmit=async x=>{x.preventDefault();if(busy)return;const dev={fit:$('fit-setting').checked,summary:$('show-summary-setting').checked,today:$('show-today-setting').checked};if(!writable()||!ready||legacy){device=dev;writeLocal(demo?'ow2-demo-device-v21':'ow2-device-v21',device);$('settings-dialog').close();render();return}const next={theme:draftPrefs.theme,cardStyle:validCard(draftPrefs.cardStyle),colors:{...draftPrefs.colors}};$('save-settings').disabled=true;await perform(async()=>{if(!demo)await check(await db.from('schedule_preferences').upsert(encodePrefs(next)).select('id').single());prefs=next;device=dev;writeLocal(demo?'ow2-demo-device-v21':'ow2-device-v21',device)},$('settings-dialog'),'설정을 저장했습니다.');$('save-settings').disabled=false};
-function openPage(mode){$('remove-page').hidden=active===DEFAULT_PAGE;if(!writable()||!ready||legacy||busy)return;pageMode=mode;$('page-heading').textContent=mode==='create'?'새 시간표 만들기':mode==='import'?'기존 일정 불러오기':'시간표 관리';$('page-name-field').hidden=mode==='import';$('page-name').required=mode!=='import';$('page-name').value=mode==='rename'?pages.find(p=>p.id===active)?.name||'':'';$('page-tools').hidden=mode!=='rename';$('copy-section').hidden=mode==='rename';$('copy-source').innerHTML=option('','불러오지 않음')+pages.filter(p=>mode==='create'||p.id!==active).map(p=>option(p.id,p.name)).join('');$('copy-source').value='';$('copy-controls').hidden=true;$('copy-list').innerHTML='';$('save-page').textContent=mode==='create'?'만들기':mode==='import'?'불러오기':'이름 저장';if(!$('page-dialog').open)$('page-dialog').showModal()}
-$('page-menu').onclick=()=>openPage('rename');$('import-mode').onclick=()=>openPage('import');$('copy-source').onchange=()=>{const p=$('copy-source').value;$('copy-controls').hidden=!p;$('copy-all').checked=true;$('copy-list').innerHTML=events.filter(e=>(e.page_id||DEFAULT_PAGE)===p).sort((a,b)=>DAYS.indexOf(a.day_of_week)-DAYS.indexOf(b.day_of_week)||sortEvents(a,b)).map(e=>`<label class="copy-item"><input type="checkbox" data-copy="${esc(e.id)}" checked><span>${esc(e.title)} <small>${esc(e.person_name)}</small></span><small>${esc(e.day_of_week)} ${esc(shortTime(e.start_time))}</small></label>`).join('')||'<p class="hint">복사할 일정이 없습니다.</p>'};$('copy-all').onchange=x=>$('copy-list').querySelectorAll('input').forEach(b=>b.checked=x.target.checked);$('copy-list').onchange=()=>{$('copy-all').checked=[...$('copy-list').querySelectorAll('input')].every(b=>b.checked)};
-const copyFields=['title','person_name','day_of_week','start_time','end_time','color','font_size','font_family','font_weight','use_custom_color','location','pickup','memo'];function copyEvent(e,p){return Object.fromEntries([['page_id',p],...copyFields.filter(k=>e[k]!==undefined).map(k=>[k,e[k]])])}function signature(e){return JSON.stringify([e.title,e.person_name,e.day_of_week,shortTime(e.start_time),shortTime(e.end_time)])}
-$('page-form').onsubmit=x=>{x.preventDefault();const mode=pageMode,name=$('page-name').value.trim(),source=$('copy-source').value,ids=[...$('copy-list').querySelectorAll('input:checked')].map(b=>b.dataset.copy),selected=events.filter(e=>String(e.page_id||DEFAULT_PAGE)===source&&ids.includes(String(e.id)));if(mode!=='import'&&!name)return toast('시간표 이름을 입력하세요.');if(mode==='import'&&!selected.length)return toast('불러올 일정을 선택하세요.');if(mode!=='import'&&pages.some(p=>p.name===name&&(mode==='create'||p.id!==active)))return toast('같은 이름의 시간표가 이미 있습니다.');const target=active;perform(async()=>{if(mode==='rename'){if(demo)pages.find(p=>p.id===target).name=name;else await check(await db.from('schedule_pages').update({name}).eq('id',target).select('id').single())}else if(mode==='create'){let newId;if(demo){newId=uid();pages.push({id:newId,name});events.push(...selected.map(e=>({...copyEvent(e,newId),id:uid()})))}else newId=await check(await db.rpc('ow_create_page',{p_name:name,p_source:source||null,p_ids:ids}));active=newId;writeLocal(demo?'ow2-demo-active':'ow2-active',active)}else{const sigs=new Set(events.filter(e=>e.page_id===target).map(signature));const rows=selected.filter(e=>{const s=signature(e);if(sigs.has(s))return false;sigs.add(s);return true}).map(e=>copyEvent(e,target));if(demo)events.push(...rows.map(e=>({...e,id:uid()})));else if(rows.length)await check(await db.from('schedules').insert(rows).select('id'))}},$('page-dialog'),mode==='create'?'새 시간표를 만들었습니다.':mode==='rename'?'시간표 이름을 변경했습니다.':'일정을 불러왔습니다. (동일 일정 제외)')};
-$('fit-btn').onclick=()=>{device.fit=!device.fit;writeLocal(demo?'ow2-demo-device-v21':'ow2-device-v21',device);renderGrid()};function syncView(){const mobile=matchMedia('(max-width:700px)').matches;const c=$('calendar');c.classList.toggle('show-week',mobile&&viewWeek);c.classList.toggle('desktop-list',!mobile&&viewWeek);$('view-btn').textContent=mobile?(viewWeek?'요일별 보기':'주간 보기'):(viewWeek?'주간 보기':'요일별 보기')}
-$('view-btn').onclick=()=>{viewWeek=!viewWeek;syncView();renderGrid()};
-function screenUI() {document.querySelector('.brand p').textContent=screen?(pages.find(p=>p.id===active)?.name||'우리 가족의 주간 일정'):'우리 가족의 주간 일정';document.body.classList.toggle('screen-mode',screen);$('fullscreen-btn').innerHTML=icon(screen?'exit':'full');$('fullscreen-btn').title=screen?'전체 화면 종료':'전체 화면';renderGrid()}
-$('fullscreen-btn').onclick=async()=>{if(screen){screen=false;if(document.fullscreenElement)try{await document.exitFullscreen()}catch{}screenUI()}else{screen=true;screenUI();try{await document.documentElement.requestFullscreen()}catch{}}};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&screen){screen=false;screenUI()}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&screen&&!document.fullscreenElement){screen=false;screenUI()}});
-$('brand-icon').innerHTML=icon('calendar');$('settings-btn').innerHTML=icon('settings');$('fullscreen-btn').innerHTML=icon('full');$('add-btn').insertAdjacentHTML('afterbegin',icon('plus'));$('add-btn').onclick=()=>openEvent();$('ev-person').innerHTML=PEOPLE.map(p=>option(p,p==='가족공통'?'가족 공통':p)).join('');$('ev-day').innerHTML=DAYS.map(d=>option(d,d+'요일')).join('');$('ev-size').innerHTML=[12,13,14,15,16].map(n=>option(n,n+'px')).join('');$('ev-swatches').innerHTML=SWATCHES.map(c=>`<button type="button" class="swatch" style="background:${c}" data-color="${c}" aria-label="${c}"></button>`).join('');$('ev-swatches').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ev-color').value=b.dataset.color;$('ev-custom').checked=true});$('ev-color').oninput=()=>$('ev-custom').checked=true;$('ev-person').onchange=()=>{if(!$('ev-custom').checked)$('ev-color').value=hex(prefs.colors[$('ev-person').value])};for(const p of ['start','end']){$(p+'-h').onchange=()=>{const m=Number($(p+'-m').value);fillMinutes(p,m);duration()};$(p+'-m').onchange=()=>{duration()}}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{syncView();renderGrid()},100)});setInterval(()=>{renderNow();renderSummary();if(device.today&&renderedDay!==currentDay())renderGrid()},30000);guardUI();refreshGuard();syncView();setWritable();render();load().then(subscribe);
-
-// Print only the active timetable and the current person filter.
-const printKey=demo?'ow2-demo-print-layout':'ow2-print-layout';
-const paperKey=demo?'ow2-demo-paper-style':'ow2-paper-style';
-const validPaper=v=>Object.hasOwn(PAPER_STYLES,v)?v:'outline';
-let paperStyle=validPaper(readLocal(paperKey,'outline')),draftPaper=paperStyle;
-function renderPaperOptions(){$('paper-style-grid').innerHTML=Object.entries(PAPER_STYLES).map(([k,t])=>`<button type="button" class="style-choice" data-paper-key="${k}" aria-pressed="${draftPaper===k}">${styleSample(k==='modern'?'filled':k,prefs.colors)}<strong>${t[0]}</strong><small>${t[1]}</small></button>`).join('');$('paper-style-grid').querySelectorAll('button').forEach(b=>b.onclick=()=>{draftPaper=b.dataset.paperKey;renderPaperOptions()})}
-let printMode=readLocal(printKey,'single')==='double'?'double':'single';
-function setPrintMode(mode){printMode=mode==='double'?'double':'single';$('print-page-size').textContent='@page{size:A4 '+(printMode==='double'?'portrait':'landscape')+';margin:8mm}'}
-function buildPrintSheet(){
- setPrintMode(printMode);const root=$('print-sheet');root.replaceChildren();root.dataset.paper=paperStyle;const list=visible();
- const groups=printMode==='double'?[DAYS.slice(0,3),DAYS.slice(3)]:[DAYS];
- groups.forEach((days,i)=>{const right=printMode==='double'&&i===1, page=document.createElement('section');page.className='p-page'+(printMode==='double'?' portrait':'')+(right?' axis-right':'');page.style.setProperty('--days',days.length);
- const head=document.createElement('div');head.className='p-grid p-head';const dayHead=days.map(d=>`<div>${d}요일</div>`).join('');head.innerHTML=right?dayHead+'<div>시간</div>':'<div>시간</div>'+dayHead;page.append(head);
- const body=document.createElement('div');body.className='p-grid p-body';const axis=document.createElement('div');axis.className='p-axis';for(let h=9;h<=21;h++){const el=document.createElement('span');el.className='p-tick';el.style.top=(h-9)/12*100+'%';el.textContent=pad(h)+':00';axis.append(el)}if(!right)body.append(axis);
- for(const day of days){const col=document.createElement('div');col.className='p-col';for(let h=0;h<12;h++){for(const half of [false,true]){if(!half&&h===0)continue;const line=document.createElement('div');line.className=half?'p-half':'p-hour';line.style.top=(h+(half?.5:0))/12*100+'%';col.append(line)}}
- for(const {e,lane,count} of layout(list.filter(x=>x.day_of_week===day))){const start=Math.max(START,mins(e.start_time)),end=Math.min(END,mins(e.end_time));if(end<=start)continue;const duration=end-start,portrait=printMode==='double',card=document.createElement('div');card.className='p-card'+(count>1?' narrow':'')+(duration<25?' tiny':duration<(portrait?45:50)?' short':'');if(paperStyle==='outline'){
- const mm=duration*(portrait?265:182)/720-.6;
- card.className='p-card'+(count>1?' narrow':'')+(mm<3.2?' tiny micro':mm<(portrait?9:6.9)?' tiny':mm<(portrait?18:13.9)?' comp':mm<(portrait?23:17)?' medium':'');
- }
- const c=(e.use_custom_color||legacy)?hex(e.color):hex(prefs.colors[e.person_name],DEFAULT_COLORS[e.person_name]||'#818b9d');const bg=mix(c,'#ffffff',.79),fg=mix(c,'#172333',.72);card.style.cssText=`--event-accent:${c};--event-bg:${bg};--event-fg:${fg};top:calc(${(start-START)/720*100}% + .3mm);height:calc(${duration/720*100}% - .6mm);left:calc(${lane/count*100}% + .5mm);width:calc(${100/count}% - 1mm)`;
- const person=e.person_name==='가족공통'?'가족 공통':e.person_name;card.innerHTML=`<div class="p-title">${esc(e.title)}</div><div class="p-time">${esc(shortTime(e.start_time))}–${esc(shortTime(e.end_time))}</div><div class="p-person">${esc(person)}</div>`;if(paperStyle==='outline'&&count>1){card.querySelector('.p-time').style.fontSize=Math.min(portrait?10:8, (portrait?21:16)/count)+'pt'}col.append(card)}body.append(col)}if(right)body.append(axis);page.append(body);root.append(page)})
-}
-setPrintMode(printMode);
-$('print-btn').onclick=()=>{if(!ready){toast('시간표를 불러온 후 인쇄해 주세요.');return}if(screen){return}const name=pages.find(p=>p.id===active)?.name||'기본 시간표';$('print-scope').textContent=name+' · '+(filter==='all'?'전체 일정':filter+' 일정');$('print-form').querySelector(`input[value="${printMode}"]`).checked=true;draftPaper=paperStyle;renderPaperOptions();$('print-dialog').showModal()};
-$('print-form').onsubmit=e=>{e.preventDefault();const choice=new FormData(e.currentTarget).get('print-layout');setPrintMode(choice);writeLocal(printKey,printMode);paperStyle=validPaper(draftPaper);writeLocal(paperKey,paperStyle);$('print-dialog').close();buildPrintSheet();window.print()};
-window.addEventListener('beforeprint',buildPrintSheet);
-
-</script>
-<style>@media(min-width:701px){.calendar.desktop-list .week{display:none}.calendar.desktop-list .mobile-list{display:block;padding:16px;max-width:700px;margin:auto}.screen-mode .calendar.desktop-list .week{display:block}.screen-mode .calendar.desktop-list .mobile-list{display:none}}</style>
-</body></html>
+        #print-sheet[data-paper="classic"] {
+          --outer: #424952;
+          --outer-w: 0.45mm;
+          --day-line: #626971;
+          --day-w: 0.33mm;
+          --hour-line: #737981;
+          --hour-w: 0.28mm;
+        }
+        #print-sheet[data-paper="modern"] {
+          --outer: #525962;
+          --outer-w: 0.35mm;
+          --day-line: #b0b5bd;
+          --hour-line: #b8bdc3;
+        }
+        #print-sheet[data-paper="mono"] {
+          --outer: #565656;
+          --day-line: #aaa;
+          --hour-line: #bbb;
+        }
+        #print-sheet[data-paper="outline"] .p-card,
+        #print-sheet[data-paper="mono"] .p-card {
+          background: #fff;
+          color: #20252b;
+          border: 0.28mm solid var(--event-accent);
+          padding: 0;
+          gap: 0;
+          justify-content: flex-start;
+        }
+        #print-sheet[data-paper="outline"] .p-time,
+        #print-sheet[data-paper="mono"] .p-time {
+          order: -1;
+          background: var(--event-bg);
+          color: #333b43;
+          padding: 0.5mm 0.85mm;
+          line-height: 1.1;
+        }
+        #print-sheet[data-paper="outline"] .p-title,
+        #print-sheet[data-paper="mono"] .p-title {
+          padding: 0.5mm 0.85mm 0;
+          line-height: 1.08;
+        }
+        #print-sheet[data-paper="outline"] .p-person,
+        #print-sheet[data-paper="mono"] .p-person {
+          color: var(--event-fg);
+          padding: 0.35mm 0.85mm 0.5mm;
+          margin-top: auto;
+          line-height: 1.1;
+        }
+        #print-sheet[data-paper="outline"] .portrait .p-card,
+        #print-sheet[data-paper="mono"] .portrait .p-card {
+          border-width: 0.32mm;
+        }
+        #print-sheet[data-paper="outline"] .p-card.narrow .p-time,
+        #print-sheet[data-paper="mono"] .p-card.narrow .p-time {
+          padding: 0.45mm 0.55mm;
+        }
+        #print-sheet[data-paper="outline"] .p-card.narrow .p-title,
+        #print-sheet[data-paper="mono"] .p-card.narrow .p-title {
+          padding: 0.5mm 0.55mm 0;
+        }
+        #print-sheet[data-paper="outline"] .p-card.narrow .p-person,
+        #print-sheet[data-paper="mono"] .p-card.narrow .p-person {
+          padding: 0.3mm 0.55mm 0.45mm;
+        }
+        #print-sheet[data-paper="outline"] .p-card.short,
+        #print-sheet[data-paper="mono"] .p-card.short {
+          justify-content: center;
+        }
+        #print-sheet[data-paper="outline"] .p-card.short > div,
+        #print-sheet[data-paper="mono"] .p-card.short > div {
+          padding: 0 0.45mm;
+          margin: 0;
+        }
+        #print-sheet[data-paper="outline"] .p-card.tiny,
+        #print-sheet[data-paper="mono"] .p-card.tiny {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 0.3mm;
+          gap: 0.3mm;
+        }
+        #print-sheet[data-paper="outline"] .p-card.tiny > div,
+        #print-sheet[data-paper="mono"] .p-card.tiny > div {
+          padding: 0;
+          margin: 0;
+        }
+        #print-sheet[data-paper="mono"] .p-card {
+          --event-accent: #626262 !important;
+          --event-bg: #e9e9e9 !important;
+          --event-fg: #333 !important;
+        }
+      }
+    </style>
+    <style id="print-page-size">
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+    </style>
+    <style>
+      :root {
+        --outline-width: 2px;
+      }
+      body.locked [data-write],
+      [hidden] {
+        display: none !important;
+      }
+      .locked .day-col {
+        cursor: default;
+      }
+      .locked .event {
+        cursor: pointer;
+      }
+      #lock.unlocked {
+        background: #fff2df;
+        color: #914300;
+        border-color: #f2ca90;
+      }
+      #guard .field {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 15px;
+      }
+      #auth .field {
+        display: grid;
+        gap: 6px;
+        margin: 0 0 14px;
+      }
+      #pin-option {
+        background: var(--sub);
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 14px;
+      }
+      #pin-option label {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      #pin-option input {
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        accent-color: var(--accent);
+      }
+      #pin-note {
+        margin: 8px 0 0;
+        line-height: 1.55;
+      }
+      #auth #err {
+        color: var(--text);
+        font-weight: 600;
+      }
+      #security {
+        width: 100%;
+        margin-bottom: 12px;
+      }
+      #undo {
+        bottom: 65px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: max-content;
+      }
+      #restore {
+        color: var(--text);
+        background: var(--panel);
+        white-space: nowrap;
+      }
+      @media (max-width: 700px) {
+        .top,
+        .actions {
+          flex-wrap: wrap;
+        }
+        #lock {
+          font-size: 12px;
+          padding: 6px;
+        }
+      }
+      @media print {
+        body > #undo {
+          display: none !important;
+        }
+        #print-sheet[data-paper="outline"] .p-card.p-card {
+          border-width: var(--outline-width);
+          padding: 0;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto minmax(0, 1fr) auto;
+          gap: 0;
+          align-items: stretch;
+          --in: 1.45mm;
+          --space: 1.6mm;
+          --band: 1.3mm;
+          font-size: 11pt;
+        }
+        #print-sheet[data-paper="outline"] .portrait .p-card.p-card {
+          font-size: 14.5pt;
+          --band: 1.65mm;
+          --space: 1.85mm;
+        }
+        #print-sheet[data-paper="outline"] .p-card.narrow {
+          --in: 0.7mm;
+          font-size: var(--narrow-title);
+        }
+        #print-sheet[data-paper="outline"] .p-card.p-card .p-time {
+          padding: var(--band) var(--in);
+          font-size: 0.81em;
+          line-height: 1.1;
+          overflow: hidden;
+        }
+        #print-sheet[data-paper="outline"] .p-card.p-card .p-title {
+          padding: var(--space) var(--in) 0;
+          overflow: hidden;
+          line-height: 1.12;
+        }
+        #print-sheet[data-paper="outline"] .p-card.p-card .p-person {
+          padding: 0 var(--in) var(--space);
+          color: var(--event-accent);
+          font-size: 0.8em;
+          font-weight: 750;
+          margin: 0;
+          white-space: nowrap;
+        }
+        #print-sheet[data-paper="outline"] .p-card.medium.medium {
+          --space: 0.85mm;
+          --band: 0.75mm;
+          font-size: 10pt;
+        }
+        #print-sheet[data-paper="outline"] .portrait .p-card.medium.medium {
+          font-size: 13pt;
+        }
+        #print-sheet[data-paper="outline"] .p-card.comp.comp {
+          grid-template-columns: minmax(0, 1fr) auto;
+          grid-template-rows: auto 1fr;
+          --space: 0mm;
+          --band: 0.4mm;
+          --in: 0.65mm;
+          font-size: 8pt;
+          align-items: center;
+        }
+        #print-sheet[data-paper="outline"] .portrait .p-card.comp.comp {
+          font-size: 10pt;
+        }
+        #print-sheet[data-paper="outline"] .comp .p-time {
+          grid-column: 1/-1;
+        }
+        #print-sheet[data-paper="outline"] .p-card.tiny.tiny {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          --space: 0mm;
+          --in: 0.35mm;
+          font-size: 7pt;
+        }
+        #print-sheet[data-paper="outline"] .p-card.micro.micro {
+          font-size: 5.3pt;
+          border-width: 1px;
+          border-radius: 0.35mm;
+        }
+        #print-sheet[data-paper="outline"]
+          .p-card:is(.comp, .tiny, .medium)
+          .p-title {
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <div class="logo" id="brand-icon"></div>
+          <div>
+            <h1>주간 스케줄</h1>
+            <p>Weekly Schedule</p>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="sync" id="sync" role="status">연결 중</span
+          ><button class="btn hide-screen" id="lock">🔒 관리자</button
+          ><button
+            class="btn iconbtn hide-screen"
+            id="settings-btn"
+            title="설정"
+            aria-label="설정"
+          ></button
+          ><button
+            class="btn iconbtn"
+            id="fullscreen-btn"
+            title="전체 화면"
+            aria-label="전체 화면"
+          ></button
+          ><button class="btn primary hide-screen" id="add-btn" data-write>
+            <span>일정 추가</span>
+          </button>
+        </div>
+      </header>
+      <nav class="pages" id="pages" aria-label="스케줄 페이지"></nav>
+      <div class="notice" id="notice" hidden></div>
+      <div class="toolbar">
+        <div class="segments" id="filters" aria-label="대상자 필터"></div>
+        <div class="group">
+          <button class="btn" id="print-btn" title="스케줄 인쇄">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 12h2"
+              /></svg
+            >A4 인쇄</button
+          ><button class="btn" id="fit-btn" title="스케줄을 화면 높이에 맞추기">
+            화면 맞춤</button
+          ><button class="btn" id="view-btn">주간 보기</button
+          ><button
+            class="btn iconbtn"
+            id="page-menu"
+            data-write
+            title="스케줄 관리"
+            aria-label="스케줄 관리"
+          >
+            ···
+          </button>
+        </div>
+      </div>
+      <section class="summary" id="summary" aria-label="오늘의 일정"></section>
+      <main
+        class="calendar"
+        id="calendar"
+        tabindex="0"
+        aria-label="주간 스케줄"
+      >
+        <div class="week">
+          <div class="grid day-head" id="grid-header"></div>
+          <div class="grid" id="grid-body"></div>
+        </div>
+        <div class="mobile-list" id="mobile-list"></div>
+      </main>
+      <footer class="foot">
+        <div class="legend" id="legend"></div>
+        <div>
+          <span id="range"></span> · 빈 칸 클릭으로 추가 · 드래그로 30분 단위
+          이동
+        </div>
+      </footer>
+    </div>
+    <style>
+      #archive .vault {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      #archive p {
+        margin: 7px 0 12px;
+      }
+      #archive-status {
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      #copy-pages {
+        max-height: 140px;
+        overflow: auto;
+        padding-left: 20px;
+        overflow-wrap: anywhere;
+      }
+      #archive .checkline {
+        margin: 12px 0;
+      }
+      #backup-btn {
+        width: 100%;
+        margin-bottom: 15px;
+      }
+    </style>
+    <div id="undo" role="status" class="toast" hidden>
+      <span></span> <button class="btn" id="restore">실행 취소</button>
+    </div>
+    <dialog id="event-dialog">
+      <form id="event-form">
+        <div class="dialog-head">
+          <h2 id="event-heading">새 일정</h2>
+          <button
+            type="button"
+            class="btn iconbtn"
+            data-close
+            aria-label="닫기"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div class="field">
+            <label for="ev-title">일정 제목</label
+            ><input
+              id="ev-title"
+              required
+              maxlength="120"
+              placeholder="예: 정기 회의"
+            />
+          </div>
+          <div class="field">
+            <span class="label">대상자</span>
+            <div
+              class="choices"
+              id="shortcuts"
+              role="group"
+              aria-label="그룹 선택"
+            ></div>
+            <div id="targets" role="group" aria-label="구성원 선택"></div>
+            <div id="selectedPeople" aria-live="polite" hidden></div>
+            <input type="hidden" id="ev-person" />
+          </div>
+          <div class="field" id="single-day">
+            <label for="ev-day">요일</label
+            ><select id="ev-day"></select>
+          </div>
+          <div class="field" id="multi-day">
+            <span class="label">요일 선택</span>
+            <div id="day-options" role="group" aria-label="일정 요일"></div>
+            <small class="hint"
+              >여러 요일을 선택할 수 있어요. 저장 후에는 요일별로
+              수정합니다.</small
+            >
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="start-h">시작 시간</label>
+              <div class="time-pair">
+                <select id="start-h" aria-label="시작 시"></select
+                ><span>:</span
+                ><select id="start-m" aria-label="시작 분"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="end-h">종료 시간</label>
+              <div class="time-pair">
+                <select id="end-h" aria-label="종료 시"></select
+                ><span>:</span
+                ><select id="end-m" aria-label="종료 분"></select>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="duration"></p>
+          <div class="field">
+            <label for="ev-location">장소</label
+            ><input
+              id="ev-location"
+              maxlength="200"
+              placeholder="회의실, 주소 등"
+            />
+          </div>
+          <div class="field">
+            <label for="ev-pickup">준비물 · 참고 사항</label
+            ><input
+              id="ev-pickup"
+              maxlength="200"
+              placeholder="예: 발표 자료, 노트북"
+            />
+          </div>
+          <div class="field">
+            <label for="ev-memo">메모</label
+            ><textarea
+              id="ev-memo"
+              maxlength="2000"
+              placeholder="전달 사항"
+            ></textarea>
+          </div>
+          <details class="detail">
+            <summary>개별 일정 디자인</summary>
+            <div class="fields">
+              <label class="checkline"
+                ><input type="checkbox" id="ev-custom" /> 대상자 기본 색상 대신
+                개별 색상 사용</label
+              >
+              <div class="group">
+                <input type="color" id="ev-color" aria-label="개별 색상" />
+                <div class="color-swatches" id="ev-swatches"></div>
+              </div>
+              <div class="three">
+                <div class="field">
+                  <label for="ev-font">글꼴</label
+                  ><select id="ev-font">
+                    <option value="default">고딕</option>
+                    <option value="serif">명조</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ev-size">크기</label
+                  ><select id="ev-size"></select>
+                </div>
+                <div class="field">
+                  <label for="ev-weight">굵기</label
+                  ><select id="ev-weight">
+                    <option value="normal">기본</option>
+                    <option value="bold">굵게</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div class="dialog-foot">
+          <button
+            type="button"
+            id="delete-event"
+            class="btn danger"
+            style="margin-right: auto"
+            data-write
+          >
+            삭제</button
+          ><button type="button" class="btn" data-close>취소</button
+          ><button type="submit" class="btn primary" id="save-event" data-write>
+            저장
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="settings-dialog">
+      <form id="settings-form">
+        <div class="dialog-head">
+          <h2>내 화면 설정</h2>
+          <button
+            type="button"
+            class="btn iconbtn"
+            data-close
+            aria-label="닫기"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="dialog-body">
+          <button type="button" class="btn" id="security" data-write>
+            비밀번호 변경</button
+          ><button type="button" class="btn" id="family" data-write>
+            구성원 · 그룹 · 요일
+          </button>
+          <button type="button" class="btn" id="publish" data-write>
+            선택한 디자인을 공통 기본값으로
+          </button>
+          <button type="button" class="btn" id="reset">
+            공통 기본값으로 돌아가기
+          </button>
+          <div>
+            <button type="button" class="btn" id="backup-btn" data-write>
+              일정 백업 및 복원
+            </button>
+            <div id="design-options">
+              <div class="field">
+                <div class="label">카드 스타일</div>
+                <div
+                  class="card-style-grid"
+                  id="card-style-grid"
+                  role="group"
+                  aria-label="카드 스타일"
+                ></div>
+                <small class="hint"
+                  >시간과 제목의 배치, 테두리 모양을 정해요. 구성원과 그룹
+                  버튼도 같은 스타일을 사용해요.</small
+                >
+              </div>
+              <div class="field">
+                <div class="label">색상 테마</div>
+                <div
+                  class="theme-grid"
+                  id="theme-grid"
+                  role="group"
+                  aria-label="색상 테마"
+                ></div>
+                <small class="hint"
+                  >화면 색상만 바뀌고 카드 스타일과 대상자별 지정 색상은
+                  유지돼요.</small
+                >
+              </div>
+            </div>
+            <div class="field">
+              <div class="label">대상자별 색상</div>
+              <p class="hint">
+                개별 화면 색상은 이 브라우저에서만 변경됩니다. 개별 색상을
+                지정한 일정은 유지됩니다.
+              </p>
+              <div id="person-colors"></div>
+              <button type="button" class="btn" id="reset-colors">
+                색상 기본값으로 복원
+              </button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="label">화면 설정 (현재 기기)</div>
+            <label class="field"
+              >일정 글자 크기<select id="scale">
+                <option value="0.85">작게</option>
+                <option value="1">기본</option>
+                <option value="1.15">크게</option>
+                <option value="1.3">더 크게</option>
+              </select></label
+            ><label class="checkline"
+              ><input type="checkbox" id="fit-setting" /> 화면 높이에 맞춰
+              스케줄 표시</label
+            ><label class="checkline"
+              ><input type="checkbox" id="show-summary-setting" /> 오늘의 일정
+              요약 표시</label
+            ><label class="checkline"
+              ><input type="checkbox" id="show-today-setting" /> 오늘 요일 강조
+              및 현재 시간 표시</label
+            >
+            <p class="hint">
+              오늘 요일의 배경색, 오늘 표시와 현재 시간선을 함께 켜거나 끕니다.
+            </p>
+          </div>
+          <p class="hint" id="settings-hint">이 브라우저에 저장됩니다.</p>
+          <details id="about">
+            <summary>프로그램 정보 <span>v5.0.0-beta.7</span></summary>
+            <dl>
+              <dt>프로그램</dt>
+              <dd>주간 스케줄<br />Weekly Schedule</dd>
+              <dt>DB 버전</dt>
+              <dd>1</dd>
+              <dt>현재 버전</dt>
+              <dd>v5.0.0-beta.7</dd>
+              <dt>개발자</dt>
+              <dd>sy</dd>
+              <dt>열람 범위</dt>
+              <dd>인터넷 공개</dd>
+            </dl>
+          </details>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn" data-close>취소</button
+          ><button type="submit" class="btn primary" id="save-settings">
+            저장
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="page-dialog">
+      <form id="page-form">
+        <div class="dialog-head">
+          <h2 id="page-heading">새 스케줄</h2>
+          <button
+            type="button"
+            class="btn iconbtn"
+            data-close
+            aria-label="닫기"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="dialog-body">
+          <select aria-label="페이지 순서" id="order"></select>
+          <div class="field" id="page-name-field">
+            <label for="page-name">스케줄 이름</label
+            ><input
+              id="page-name"
+              maxlength="60"
+              placeholder="예: 다음 주 일정"
+            />
+          </div>
+          <div id="page-tools" class="group" hidden>
+            <button type="button" class="btn" id="import-mode">
+              기존 일정 불러오기
+            </button>
+            <button type="button" class="btn danger" id="remove-page">
+              스케줄 삭제
+            </button>
+          </div>
+          <div id="copy-section" class="field">
+            <label for="copy-source">기존 스케줄에서 일정 불러오기</label
+            ><select id="copy-source"></select>
+            <div id="copy-controls" hidden>
+              <label class="checkline"
+                ><input type="checkbox" id="copy-all" checked /> 전체
+                선택</label
+              >
+              <div id="copy-list" class="copy-list"></div>
+            </div>
+            <p class="hint">
+              선택한 일정은 복사본으로 추가되며 원본 스케줄은 변경되지 않습니다.
+            </p>
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn" data-close>취소</button
+          ><button type="submit" class="btn primary" id="save-page" data-write>
+            만들기
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="print-dialog">
+      <form id="print-form">
+        <div class="dialog-head">
+          <h2>스케줄 인쇄</h2>
+          <button
+            type="button"
+            class="btn iconbtn"
+            data-close
+            aria-label="닫기"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="dialog-body">
+          <p class="print-tip" id="print-scope" style="margin-bottom: 12px"></p>
+          <label class="print-option"
+            ><input type="radio" name="print-layout" value="single" /><span
+              class="print-pict"
+              aria-hidden="true"
+              ><i></i></span
+            ><span
+              ><strong>A4 가로 · 1장</strong
+              ><small>선택 요일 전체를 한 장에 출력</small></span
+            ></label
+          >
+          <label class="print-option"
+            ><input type="radio" name="print-layout" value="double" /><span
+              class="print-pict two"
+              aria-hidden="true"
+              ><i></i><i></i></span
+            ><span
+              ><strong>A4 세로 · 2장</strong
+              ><small>앞뒤로 나누어 크게 출력</small></span
+            ></label
+          >
+          <div class="field">
+            <div class="label">인쇄 디자인</div>
+            <div class="paper-style-grid" id="paper-style-grid"></div>
+            <p class="hint">
+              웹 테마와 독립적으로 적용됩니다. 마지막 선택을 현재 브라우저에
+              기억합니다.
+            </p>
+          </div>
+          <p class="print-tip">
+            인쇄 설정: A4 · 선택한 방향 · 배율 100% · 머리글/바닥글 해제 · 배경
+            그래픽 켜기.<br />두 장 출력 시 시간 눈금이 같은 높이로 맞춰지며,
+            가운데 용지 여백을 잘라 이어 붙일 수 있습니다.
+          </p>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn" data-close>취소</button
+          ><button type="submit" class="btn primary">인쇄 / PDF 저장</button>
+        </div>
+      </form>
+    </dialog>
+    <section id="print-sheet" aria-label="인쇄용 주간 스케줄"></section>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <style>
+      #filters,
+      #about {
+        border-top: 1px solid var(--line);
+        margin-top: 18px;
+        padding: 16px 0 4px;
+      }
+      #about summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      #about summary span {
+        float: right;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      #about dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 9px 14px;
+        font-size: 14px;
+        margin: 14px 0 0;
+        padding: 14px;
+        background: var(--bg);
+        border-radius: 12px;
+      }
+      #about dt {
+        color: var(--muted);
+      }
+      #about dd {
+        margin: 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+      }
+      #day-options {
+        display: flex;
+        gap: 5px;
+        margin: 4px 0 6px;
+      }
+      #day-options button {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 0;
+        border-radius: 9px;
+        justify-content: center;
+      }
+      #day-options button[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accentText);
+      }
+      .snap-guide {
+        position: absolute;
+        left: 0;
+        right: 0;
+        border-top: 2px solid var(--accent);
+        z-index: 10;
+        pointer-events: none;
+      }
+      .snap-guide span {
+        position: absolute;
+        left: 0;
+        top: -2px;
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--accent);
+        color: var(--accentText);
+        padding: 2px 6px;
+        border-radius: 0 0 6px 0;
+      }
+      #targets,
+      .choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      #targets label,
+      .choices label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 14px;
+      }
+      #targets input,
+      .choices input {
+        width: auto;
+      }
+      #settings-form .btn,
+      #house .btn {
+        margin: 4px 0;
+      }
+      #rows > div {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        margin: 6px 0;
+      }
+      #rows input {
+        flex: 1;
+        min-width: 0;
+      }
+      #house .field {
+        margin-bottom: 12px;
+      }
+      #house p {
+        line-height: 1.6;
+        font-size: 14px;
+      }
+      #house select {
+        width: auto;
+      }
+      dialog {
+        max-height: 92dvh;
+        overflow: auto;
+      }
+    </style>
+    <dialog id="house">
+      <form id="houseForm">
+        <div class="dialog-head">
+          <h2>공통 설정</h2>
+          <button type="button" class="btn" data-close>닫기</button>
+        </div>
+        <div class="dialog-body">
+          <p>
+            주소를 아는 누구나 일정과 장소, 준비물, 메모를 볼 수 있습니다.
+            민감한 내용은 입력하지 마세요.
+          </p>
+          <label class="field"
+            >스케줄 제목<input id="familyName" maxlength="36" required
+          /></label>
+          <strong>구성원</strong>
+          <p class="hint">
+            이름 옆 색상 버튼에서 공통 색상을 고르세요. 내 화면에 따로 지정한
+            색상이 우선합니다.
+          </p>
+          <p class="hint" id="legacyNames" hidden>
+            같은 이름에 번호를 붙여 구분했어요. 이름을 확인하고 저장하면
+            모두에게 적용됩니다. 기존 일정 연결은 유지됩니다.
+          </p>
+          <div id="rows"></div>
+          <div id="duplicateName" role="alert"></div>
+          <button type="button" class="btn" id="plus">＋ 구성원 추가</button>
+          <p><strong>그룹</strong></p>
+          <small
+            >같은 구성원 조합에 색상과 필터를 적용합니다. 그룹 변경 후에도 기존
+            일정의 대상자는 유지됩니다.</small
+          >
+          <div id="groupRows"></div>
+          <button type="button" class="btn" id="addGroup">＋ 그룹 추가</button>
+          <p>관리자 자동 잠금</p>
+          <select id="lockMinutes" aria-label="자동 잠금">
+            <option value="5">5분</option>
+            <option value="10">10분</option>
+            <option value="30">30분</option>
+            <option value="60">1시간</option>
+          </select>
+          <p>표시 요일</p>
+          <div class="choices" id="days"></div>
+          <p>표시 시간과 입력 간격</p>
+          <select id="fromHour" aria-label="시작"></select>
+          –
+          <select id="toHour" aria-label="종료"></select>
+          <select id="interval" aria-label="간격"></select>
+          <div id="first">
+            <p>install.sql 실행 결과의 최초 설정키를 입력하세요.</p>
+            <label class="field"
+              >최초 설정키<input type="password" id="setupKey"
+            /></label>
+            <label class="field"
+              >관리자 비밀번호 (8자 이상)<input type="password" id="pass"
+            /></label>
+            <label class="field"
+              >비밀번호 확인<input type="password" id="again"
+            /></label>
+          </div>
+          <p id="warning" role="alert"></p>
+        </div>
+        <div class="dialog-foot">
+          <button class="btn primary">공통 설정 저장</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="auth">
+      <form id="login">
+        <div class="dialog-head"><h2 id="heading">관리자</h2></div>
+        <div class="dialog-body">
+          <label class="field"
+            >현재 비밀번호<input type="password" required id="pw"
+          /></label>
+          <div id="change">
+            <div id="pin-option">
+              <label class="checkline"
+                ><input id="pin4" type="checkbox" />숫자 4자리로 변경</label
+              >
+              <p class="hint" id="pin-note" hidden>
+                4자리는 추측하기 쉬워요. 생일과 연속된 숫자는 피하세요. 5회 연속
+                오류부터 잠시 잠깁니다.
+              </p>
+            </div>
+            <label class="field"
+              ><span id="new-label">새 비밀번호 (8자 이상)</span>
+              <input type="password" autocomplete="new-password" id="newPass" />
+            </label>
+            <label class="field"
+              ><span id="confirm-label">비밀번호 확인</span>
+              <input
+                type="password"
+                autocomplete="new-password"
+                id="checkPass"
+              />
+            </label>
+          </div>
+          <button type="button" class="btn" id="recover">
+            관리자 비밀번호 복구
+          </button>
+          <p id="err"></p>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn" data-close>취소</button
+          ><button class="btn primary">확인</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="vault">
+      <div class="dialog-head">
+        <h2>백업 및 이전</h2>
+        <button class="btn" data-close>닫기</button>
+      </div>
+      <div class="dialog-body">
+        <button class="btn primary" id="export">전체 JSON 저장</button>
+        <p>
+          공통 설정과 모든 페이지를 저장합니다. 비밀번호와 이 기기의 설정은
+          제외됩니다.
+        </p>
+        <label class="field"
+          >가져오기 방식<select id="importMode">
+            <option value="copy">사본 추가 · 현재 설정 유지</option>
+            <option value="move">새 설치로 이전 · 기존 초기 설정 교체</option>
+          </select></label
+        >
+        <p>
+          사본은 별도 구성원과 페이지를 만들고 표시 범위를 넓힙니다. 이전은
+          일정이 없는 새 설치에서 한 번만 가능합니다. 파일을 선택하면 적용 전에
+          내역을 확인합니다.
+        </p>
+        <input type="file" accept=".json" id="importFile" />
+        <p id="importMsg"></p>
+      </div>
+    </dialog>
+    <style>
+      #house #rows > div,
+      #groupRows > div {
+        display: grid;
+        align-items: center;
+        gap: 6px;
+        margin: 8px 0;
+        grid-template-columns: minmax(0, 1fr) 52px auto auto;
+      }
+      #groupRows > div {
+        grid-template-columns: minmax(0, 1fr) 52px auto;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      #groupRows .choices,
+      .palette {
+        grid-column: 1/-1;
+      }
+      #house .pick-color {
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 10px;
+      }
+      .pick-color:before {
+        content: "";
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        background: var(--chip);
+        box-shadow: inset 0 0 0 1px #0002;
+      }
+      .pick-color:after {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-right: 2px solid var(--muted);
+        border-bottom: 2px solid var(--muted);
+        transform: translateY(-2px) rotate(45deg);
+      }
+      .pick-color[aria-expanded="true"] {
+        outline: 2px solid var(--chip);
+        outline-offset: -2px;
+      }
+      .palette:not([hidden]) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        background: var(--bg);
+        padding: 10px;
+      }
+      .preset {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        padding: 0;
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .preset[aria-pressed="true"]:before {
+        content: "✓";
+      }
+      .custom-color {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        color: var(--text);
+        font-size: 13px;
+        cursor: pointer;
+        margin-left: auto;
+      }
+      #house .custom-color input {
+        width: 40px;
+        flex: none;
+        padding: 3px;
+      }
+      #shortcuts:empty {
+        display: none;
+      }
+      #duplicateName:not(:empty) {
+        color: var(--text);
+        font-weight: 600;
+        padding: 8px 10px;
+        border-left: 3px solid #d65f59;
+        overflow-wrap: anywhere;
+      }
+      #rows input[aria-invalid="true"] {
+        border-color: #d65f59;
+      }
+      .person-choice {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px;
+        min-height: 40px;
+        position: relative;
+        border: 0;
+        border-left: 3px solid var(--event-accent);
+        border-radius: 7px;
+        background: var(--event-bg);
+        color: var(--event-fg);
+        font-weight: 650;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+      }
+      html[data-card="minimal"] .person-choice {
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--event-accent);
+        background: var(--panel);
+        color: var(--text);
+      }
+      html[data-card="outline"] .person-choice {
+        border: var(--outline-width) solid var(--event-accent);
+        border-radius: 9px;
+        background: linear-gradient(var(--event-bg) 0 6px, var(--panel) 6px);
+        color: var(--text);
+        padding-block: 10px 5px;
+      }
+      html[data-card-style="accent"][data-card="outline"]
+        :is(.event, .list-event, .person-choice) {
+        border-width: 1px;
+        border-left-width: 5px;
+        border-color: color-mix(in srgb, var(--event-accent) 72%, var(--line));
+        border-left-color: var(--event-accent);
+      }
+      .person-choice[aria-pressed="true"] {
+        box-shadow: inset 0 0 0 100px
+          color-mix(in srgb, var(--event-accent) 13%, transparent);
+      }
+      .person-choice[aria-pressed="true"]:after {
+        content: "✓";
+        position: absolute;
+        right: -4px;
+        top: -5px;
+        width: 16px;
+        height: 16px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--text);
+        color: var(--panel);
+        font-size: 11px;
+        line-height: 1;
+        box-shadow: 0 0 0 1px var(--panel);
+        font-weight: 800;
+      }
+      #targets,
+      #shortcuts {
+        row-gap: 10px;
+      }
+      #shortcuts:not(:empty) {
+        margin-bottom: 4px;
+      }
+      .person-choice:disabled {
+        opacity: 1;
+        cursor: default;
+      }
+      #selectedPeople {
+        font-size: 13px;
+        color: var(--text);
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 460px) {
+        #house #rows .btn,
+        #groupRows .btn {
+          padding: 7px 9px;
+        }
+        .person-choice {
+          padding: 7px 10px;
+        }
+      }
+      @media (max-width: 510px) {
+        .palette:not([hidden]) {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+          justify-items: center;
+          gap: 8px 4px;
+        }
+        .custom-color {
+          grid-column: 5;
+          grid-row: 1 / 3;
+          flex-direction: column-reverse;
+          margin-left: 6px;
+        }
+      }
+      #importMsg {
+        white-space: pre-line;
+      }
+    </style>
+    <script src="app.js?v=5.0.0-beta.7"></script>
+    <style>
+      @media (min-width: 701px) {
+        .calendar.desktop-list .week {
+          display: none;
+        }
+        .calendar.desktop-list .mobile-list {
+          display: block;
+          padding: 16px;
+          max-width: 700px;
+          margin: auto;
+        }
+        .screen-mode .calendar.desktop-list .week {
+          display: block;
+        }
+        .screen-mode .calendar.desktop-list .mobile-list {
+          display: none;
+        }
+      }
+    </style>
+  </body>
+</html>

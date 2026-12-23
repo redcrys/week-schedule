@@ -1,0 +1,1 @@
+window.OURWEEK = {"url":"https://oynavzcxlyntkpvsytrb.supabase.co","key":"sb_publishable_qqu6ruXnxHlaL3EUnSbs6g_cOwHomhK"};
